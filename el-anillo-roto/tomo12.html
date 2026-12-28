@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomo 12</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+:root {
+    --fondo: #f8f6f1;
+    --texto: #302e2a;
+    --secundario: #777168;
+    --control: #efede7;
+    --borde: #ded9ce;
+    --acento: #9b8465;
+    --marca: 0.055;
+    --gris-texto: #707070;
+    --interlineado: 1.9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Lora", Georgia, serif;
+    transition: background .3s, color .3s;
+    min-height: 100vh;
+}
+
+/* =====================================
+   LOGO DE FONDO
+===================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("noctilume.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: min(1100px, 85vw);
+    opacity: var(--marca);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =====================================
+   TEMAS
+===================================== */
+
+body.sepia {
+    --fondo: #eee4d2;
+    --texto: #4b3d2d;
+    --secundario: #796b59;
+    --control: #e5d8c1;
+    --borde: #d1c1a6;
+    --acento: #947653;
+    --gris-texto: #a18a68;
+    --marca: 0.055;
+}
+
+body.oscuro {
+    --fondo: #1c1c1c;
+    --texto: #dedbd5;
+    --secundario: #aaa49a;
+    --control: #292929;
+    --borde: #414141;
+    --acento: #c0a47c;
+    --gris-texto: #999999;
+    --marca: 0.035;
+}
+   .texto-gris {
+    color: var(--gris-texto) !important;
+    font-style: italic !important;
+}
+
+/* =====================================
+   BARRA DE PROGRESO
+===================================== */
+
+#barra-progreso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--acento);
+    z-index: 20000;
+    transition: width .1s linear;
+}
+
+/* =====================================
+   CONTENEDOR DE LECTURA
+===================================== */
+
+.contenedor {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: auto;
+    padding: 65px 25px 70px;
+}
+
+/* =====================================
+   TÍTULO Y SUBTÍTULO
+===================================== */
+
+.encabezado-tomo {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.encabezado-tomo h2 {
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.subtitulo {
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--secundario);
+    letter-spacing: .4px;
+    margin: 10px 0 0;
+}
+
+/* =====================================
+   ESTILO EDITORIAL DE NOVELA
+===================================== */
+
+.contenido {
+    font-size: 18px;
+    line-height: var(--interlineado);
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+   .contenido {
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    -moz-hyphens: none !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+}
+
+/* PÁRRAFOS CON SANGRÍA */
+
+.contenido p {
+    text-indent: 1.5em;
+    margin: 0 0 17px;
+    line-height: var(--interlineado);
+}
+/* SANGRÍA EN TODOS LOS PÁRRAFOS */
+
+.contenido p {
+    text-indent: 1.5em !important;
+    margin: 0 0 18px;
+    line-height: var(--interlineado);
+}
+
+/* DESPUÉS DE UN SEPARADOR */
+
+.contenido .separador + p {
+    text-indent: 0;
+}
+
+/* TÍTULOS */
+
+.contenido h3 {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 40px 0 25px;
+    text-indent: 0;
+}
+
+/* SEPARADORES DE ESCENA */
+
+.contenido .separador {
+    text-align: center;
+    text-indent: 0;
+    color: var(--secundario);
+    margin: 30px 0;
+    letter-spacing: 1px;
+}
+
+/* LECTURA EN MÓVILES */
+
+@media (max-width: 600px) {
+    .contenido {
+        text-align: justify;
+        font-size: 18px;
+    }
+}
+
+/* =====================================
+   MENÚ FLOTANTE
+===================================== */
+
+.boton-flotante {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    background: var(--acento);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 10002;
+    box-shadow: 0 3px 12px #0002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .2s, opacity .2s;
+}
+
+.boton-flotante:hover {
+    transform: scale(1.05);
+}
+
+.panel-flotante {
+    position: fixed;
+    right: 22px;
+    bottom: 85px;
+    width: 270px;
+    max-width: calc(100vw - 35px);
+    padding: 18px;
+    background: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #0002;
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.panel-flotante.oculto {
+    display: none;
+}
+
+.panel-titulo {
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: .5px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.grupo-control {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.etiqueta-control {
+    font-size: 11px;
+    color: var(--secundario);
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.fila-control {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.panel-flotante button,
+.panel-flotante select {
+    background: var(--control);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.panel-flotante button:hover,
+.panel-flotante select:hover {
+    border-color: var(--acento);
+}
+
+.panel-flotante select {
+    width: 100%;
+}
+
+.panel-flotante .boton-ancho {
+    flex: 1;
+}
+
+/* =====================================
+   NAVEGACIÓN
+===================================== */
+
+.navegacion {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 45px 0;
+}
+
+.navegacion button {
+    background: var(--control);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    padding: 10px 16px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* =====================================
+   DONACIONES KO-FI
+===================================== */
+
+.donacion {
+    text-align: center;
+    margin: 100px 0 65px;
+    color: var(--secundario);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.donacion p {
+    margin: 8px 0;
+}
+
+.kofi {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 25px;
+    background: #ff5e5b;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    transition: opacity .2s;
+}
+
+.kofi:hover {
+    opacity: .85;
+}
+
+/* =====================================
+   COMENTARIOS
+===================================== */
+
+.comentarios {
+    margin-top: 65px;
+    padding-top: 30px;
+    border-top: 1px solid var(--borde);
+}
+
+.comentarios h3 {
+    text-align: center;
+    font-weight: 400;
+    font-size: 21px;
+    margin: 0 0 30px;
+}
+
+/* =====================================
+   MODO CONCENTRACIÓN
+===================================== */
+
+body.concentracion .donacion,
+body.concentracion .comentarios,
+body.concentracion .navegacion {
+    display: none;
+}
+
+body.concentracion .contenedor {
+    max-width: 760px;
+    padding-top: 65px;
+}
+
+body.concentracion .contenido {
+    line-height: var(--interlineado);
+}
+
+body.concentracion .encabezado-tomo {
+    margin-bottom: 45px;
+}
+
+/* =====================================
+   PANTALLAS PEQUEÑAS
+===================================== */
+
+@media (max-width: 600px) {
+    .contenedor {
+        padding: 45px 19px 50px;
+    }
+
+    body::before {
+        background-size: 85vw;
+    }
+
+    .encabezado-tomo {
+        margin-bottom: 40px;
+    }
+
+    .encabezado-tomo h2 {
+        font-size: 24px;
+    }
+
+    .subtitulo {
+        font-size: 15px;
+    }
+
+    .contenido {
+        font-size: 18px;
+        text-align: left;
+    }
+
+    .panel-flotante {
+        right: 14px;
+        bottom: 80px;
+    }
+
+    .boton-flotante {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+/* =====================================
+   IMPRESIÓN
+===================================== */
+
+@media print {
+    body {
+        display: none !important;
+    }
+}
+
+/* =====================================
+   PROTECCIÓN DEL CONTENIDO
+===================================== */
+
+/* Impedir selección de texto */
+
+#contenido,
+#contenido * {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+}
+
+/* Impedir arrastrar elementos */
+
+#contenido img,
+#contenido * {
+    -webkit-user-drag: none !important;
+    user-drag: none !important;
+}
+
+/* Ocultar todo al imprimir */
+
+@media print {
+    html,
+    body,
+    body * {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    body::before {
+        display: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="barra-progreso"></div>
+
+<!-- ==================================
+     PANTALLA DE ACCESO
+================================== -->
+
+<div id="pantalla-acceso" style="
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+    position:relative;
+    z-index:1;
+">
+    <div>
+        <h2 style="font-weight:400;">Acceso restringido</h2>
+        <p>Esta lectura requiere una clave de acceso.</p>
+        <p id="mensaje-acceso">Verificando acceso...</p>
+    </div>
+</div>
+
+<!-- ==================================
+     LECTOR
+================================== -->
+
+<div id="lector" style="display:none;">
+
+    <div class="contenedor">
+
+        <!-- TÍTULO Y SUBTÍTULO -->
+
+        <header class="encabezado-tomo">
+            <h2>Tomo 12</h2>
+            <p class="subtitulo">Emiliano</p>
+        </header>
+
+        <!-- ==================================
+             TEXTO DE LA NOVELA
+        ================================== -->
+
+<main id="contenido" class="contenido">
+
+<div class="separador">━━━━━━ ◦ ❖ ◦ ━━━━━━</div>
+<p>Al salir de la sala de audiencias del Arzobispo, Cárcel recuperó su pistola y su espada del centinela. Mientras guardaba la pistola en su funda, el sacerdote que esperaba delante le hizo una señal.</p>
+<p>—Lord Escalante, por aquí, por favor.</p>
+<p>Cárcel lo siguió en silencio.</p>
+<p>Como era habitual en cualquier diócesis grande, la catedral de Bilbao poseía un techo excesivamente grandioso, majestuosos pilares altos y arcos que parecían sostener cascadas suspendidas en el aire. Cárcel siguió caminando, contemplando los intrincados relieves tallados y las pinturas religiosas que adornaban los techos, tan altos que su mano no podía alcanzarlos ni siquiera con una escalera debajo.</p>
+<p>Como ese.</p>
+<p>—... La catedral que se está reconstruyendo actualmente en Bilbao es, como bien sabe Lord Escalante, la iglesia principal que quedó completamente destruida en el gran incendio de Bilbao hace cien años. Por supuesto, ahora, por orden personal de Tristán IV, se ha erigido una nueva gran capilla al este y, gracias a las inmensas ofrendas de la corte imperial, se logró la milagrosa consagración del santuario en tan solo diez años... Las reliquias de los apóstoles y los objetos sagrados que Bilbao había custodiado durante setecientos años yacían enterrados bajo las ruinas, lo que planteó considerables dificultades para restaurar el santuario original.</p>
+<p>—Ya veo.</p>
+<p>—Fue el Arzobispo Sergio quien tomó la decisión hace treinta años. Solo excavar todas las reliquias llevó casi una década. Su sucesor, el actual Arzobispo Claudio, siguió adelante sin demora para completar la antigua capilla principal, lo que dio como resultado lo que vemos ahora... sí, esa situación.</p>
+<p>Una luz brillante entraba por la puerta abierta al final del pasillo. Cárcel entrecerró ligeramente los ojos y miró más allá del jardín, hacia la catedral inacabada.</p>
+<p>A simple vista, parecía que la finalización era inminente, pero en ese estado, seguramente se prolongaría durante otra docena de años o más antes de que se pudiera lograr la consagración.</p>
+<p>—Ya parece milagroso, pero el camino por recorrer sigue siendo largo. Lord Escalante también acaba de hacer una importante donación a la diócesis esta vez, pero...</p>
+<p>—No existe en el mundo ningún templo construido en un solo día.</p>
+<p>—Sí. Esa frase es muy cierta.</p>
+<p>Cárcel respondió con una breve referencia bíblica, adaptándose al lento ritmo del sacerdote. Este, un anciano y venerable sacerdote, avanzaba con dificultad hacia el nuevo santuario con un comportamiento que carecía del vigor serpentino que mostraba cuando abordaba cuestiones financieras.</p>
+<p>No estaba en posición ni tenía la autoridad para servir de guía. Si no hubiera sido por el dinero...</p>
+<p>—Además, en estos días, con pintores como los designados por Lord Escalante restaurando fielmente antiguas obras de arte sagradas, la situación de la diócesis es aún más grave. Mendoza ya ha traído pintores que recibían un costoso mecenazgo, y hay varios cuyo futuro no solo es prometedor, sino cuyos nombres ya son ampliamente reconocidos.</p>
+<p><span style="font-style:italic">Un mecenazgo caro, sin duda...</span> Cárcel, con el rostro desprovisto de humor, se limitó a levantar ligeramente las comisuras de los labios y sonrió cortésmente al sacerdote que se había vuelto para mirarlo.</p>
+<p>Se podría decir que su habilidad está garantizada por el ojo exigente del Arzobispo. Sin embargo, los que ya son famosos no están atados como esclavos al santuario. Porque dondequiera que haya fama, la sombra de un poder mayor cae inevitablemente.</p>
+<p>Por lo tanto, un nombre solo se difunde verdaderamente por todas partes en el momento en que se libera de ese lugar. Solo cuando los nobles, que pagaron enormes sumas para obtener el privilegio de pisar el templo antes de la consagración, pueden maravillarse ante la obra terminada...</p>
+<p>Así es como suele ser. Emiliano, si es capaz de completar la pintura sagrada encargada por Cárcel para celebrar la boda del Príncipe Heredero en tan solo dos meses, su nombre se disparará años antes de la liberación.</p>
+<p>Y si se conociera el precio de esa pintura, sucedería incluso antes de que nadie la viera. En ese caso, el Arzobispo de Bilbao podría haber comenzado su “negocio” antes.</p>
+<p>Pero.</p>
+<p>—Mantener sus estipendios durante varios años no es una tarea fácil. El año pasado, precisamente, el noreste sufrió una sequía. Aunque Bilbao es una diócesis grande, su propia magnitud hace que salgan más fondos para ayuda humanitaria de los que entran por los diezmos.</p>
+<p>—...</p>
+<p>—En un momento en el que estamos ayudando a las diócesis vecinas más pequeñas en su labor caritativa, se está cuestionando incluso si es apropiado seguir adelante con la reconstrucción del santuario. ¿Qué hay entonces del coste de cinco pintores?</p>
+<p>Sólo ahora nos damos cuenta de lo exorbitante que es el precio... Aunque se paga una tarifa nominal al mecenas del pintor, ningún individuo adinerado dejaría dinero a la Iglesia bajo su propio nombre.</p>
+<p>Por lo tanto, la lógica es que los pintores prometedores, ya descubiertos por alguien, son explotados a cambio de una miseria.</p>
+<p>Todo son meras palabras vacías, salvo la afirmación de que el pintor ya contaba con un “patrocinio costoso”.</p>
+<p>Por supuesto, los pintores están haciendo una especie de inversión, con la esperanza de alcanzar la riqueza y el estatus en unos años, por lo que nadie sale perdiendo. De hecho, aunque la iglesia solo desea a un puñado de pintores, los que están ansiosos por ser reclutados para el trabajo sagrado son innumerables. Algunos podrían llamar a eso fortuna.</p>
+<p>Fortuna.</p>
+<p>Sí, era una fortuna tremenda.</p>
+<p>No era algo que un tipo tan simple e ingenuo pudiera comprender fácilmente.</p>
+<p>Totalmente deliberado.</p>
+<p>Cárcel pensó como si lo conociera, y por un momento esa sensación de déjà vu lo dejó estupefacto, humedeciendo sus labios secos.</p>
+<p><span style="font-style:italic">¿Lo conocía? ¿Qué...?</span> Una risita le cosquilleó los labios, amenazando con escapar, y luego se disipó en silencio.</p>
+<p>—... Solo pensó en los ladrillos para construir el santuario, sin atreverse a considerar la carga que supondría para la orden.</p>
+<p>—Aunque el mundo lo considere una extravagancia, ¿cómo podría haber escasez a la hora de restaurar la gloria de Dios?</p>
+<p>—Transmitiré las difíciles circunstancias de Bilbao a Su Alteza Real el Príncipe Heredero. En este día tan feliz de su sacramento matrimonial, también recibirá la pintura sagrada bendecida personalmente por el estimado Arzobispo de Bilbao. Confío en que Su Alteza lo considerará generosamente.</p>
+<p>—Qué momento tan emotivo.</p>
+<p>Sin pensarlo, le dio al sacerdote la respuesta que este deseaba, contemplando el tranquilo jardín y el cielo despejado. Un monaguillo pasó corriendo a lo lejos.</p>
+<p>—Aunque parece estar prácticamente terminado, las esculturas exteriores están entrando ahora en la fase de elaboración propiamente dicha. En el mejor de los casos, llevará una década. Siempre que las finanzas de la diócesis aguanten...</p>
+<p><span style="font-style:italic">Como mínimo, diez años. Incluso si ese tipo terminara su tarea y se marchara antes, ¿se podría hacer en menos de la mitad de ese tiempo, cinco años?</span> Cárcel miró fijamente la aguja que señalaba el sacerdote, pero su mirada sondeaba su interior invisible.</p>
+<p>Entonces, lentamente, al final de su mirada baja, apareció un joven. Tenía el pelo rojo y rizado recogido hacia atrás y llevaba un jarro vacío al hombro.</p>
+<p>No era ni sacerdote ni monaguillo, y vestía ropas raídas. Su túnica tenía salpicaduras de colores moteados.</p>
+<p>De repente, Cárcel se detuvo y lo miró fijamente, lo que hizo que el sacerdote que caminaba delante también volviera la mirada hacia el joven.</p>
+<p>—Ah. ¿Era ese tipo el pintor que Su Excelencia nombró para el Arzobispo?</p>
+<p>—…No.</p>
+<p>El sacerdote miró a Cárcel, aparentemente desconcertado por su respuesta a sus propias palabras murmuradas, y luego hizo una señal al joven.</p>
+<p>Un hombre que llevaba ociosamente un jarro vacío boca abajo, con la mano dentro, y que deambulaba sin rumbo fijo hacia el pozo, de repente enderezó la espalda como si estuviera tenso y caminó hacia ellos.</p>
+<p>—Ah. Lourdes... Lourdes, ¿verdad?</p>
+<p>—Así es, Padre.</p>
+<p>—Has hecho bien en reconocer que no era él. Lourdes, ¿está Emiliano dentro?</p>
+<p>—Sí. Está en el altar.</p>
+<p>—Este hermano es el compañero pintor que vino con el pintor Emiliano de Oligarquia. El Arzobispo Claudio vio la sagrada colaboración entre este hombre y Emiliano en el cuadro de Mendoza y quedó muy impresionado. Lourdes.</p>
+<p>—Sí.</p>
+<p>—Deja ese jarrón un momento y preséntale a este caballero. Es un visitante muy distinguido de Esposa.</p>
+<p>Lourdes colocó apresuradamente el jarrón cerca del parterre y luego hizo una profunda reverencia.</p>
+<p>—Este anciano debe marcharse ahora... De repente se siente mal...</p>
+<p>—Descanse bien.</p>
+<p>Cárcel asintió brevemente al sacerdote que se marchaba e hizo un ligero gesto con la barbilla hacia Lourdes, como si le indicara que guiara al visitante. Este, que se había quedado boquiabierto, contemplando con admiración el rostro de Cárcel, se apresuró a avanzar.</p>
+<p>—Eh, ¿será usted el caballero de la casa Escalante?</p>
+<p>—Sí.</p>
+<p>—Que esto haya sucedido realmente...</p>
+<p>Lourdes, que había estado mirando con cautela hacia atrás, pareció darse cuenta tarde, y se limpió la cara repetidamente con asombro. Su piel, bronceada y salpicada de pecas por el sol, y su cuerpo delgado pero musculoso, como si fuera fruto de años de duro trabajo, parecían saludables. No se parecía en nada a un pintor encerrado en una capilla, limitándose a pintar iconos religiosos.</p>
+<p>Cárcel le echó una mirada aparentemente indiferente, lo que resultaba inquietante. Lourdes, sin embargo, no se atrevió a sostener la mirada de Cárcel y, eufórico por la extraordinaria suerte de su amigo, permaneció ajeno a la fría expresión de Cárcel.</p>
+<p>—Emiliano pintando un retrato sagrado para la boda de Su Alteza Real el Príncipe Heredero... Al principio, pensé que me habían contado algún tipo de mentira.</p>
+<p>—...</p>
+<p>—Para nosotros, simples pintores de Oligarquia, el mero hecho de estar aquí, en Bilbao, es como un sueño.</p>
+<p>—... ¿Y su anterior mecenas?</p>
+<p>—Ah, he oído que era un banquero adinerado de Mendoza. Apoyaba en secreto a varios pintores jóvenes y desconocidos... Así que no me atreví a preguntarle su nombre. Después de que me rechazaran varias veces en la puerta de la famosa galería de arte de Mendoza, finalmente conseguí presentar un solo cuadro y, ¿quién lo diría?, ¿apareció un mecenas inmediatamente?</p>
+<p>—...</p>
+<p>—Ah. Ahora que lo pienso, hemos tenido una suerte increíble desde entonces. De eso hace ya nueve años...</p>
+<p>—...</p>
+<p>—También fue gracias a esa persona que pudimos mantener nuestra conexión con la galería de Don Joaquín. De lo contrario, alguien como yo seguiría haciendo trabajos menores en la fundición... Emiliano habría estado en una situación muy similar. Ese tipo, especialmente dondequiera que fuera como asistente... En fin, fue él quien organizó nuestro espacio de trabajo compartido en Oligarquia y nos reunió, demostrando su previsión al darse cuenta de que nuestros respectivos temperamentos se complementaban.</p>
+<p>—...</p>
+<p>—Recuerdo que nos sugirió casualmente que intentáramos colaborar en un cuadro, diciendo que nuestros estilos se complementaban. Nunca imaginé que el Arzobispo lo vería...</p>
+<p>—En cuanto al mecenazgo.</p>
+<p>—No podemos aceptarlo mientras residamos en el santuario de Bilbao. Sin embargo, dado el excepcionalmente largo período de apoyo que recibimos anteriormente, y que apenas hemos recompensado... tenemos la intención de volver a su mecenazgo a partir de entonces.</p>
+<p>—...</p>
+<p>—Tanto Emiliano como yo.</p>
+<p>—...Así que ese era el acuerdo desde el principio.</p>
+<p>Lourdes se dio cuenta tardíamente de que la voz, que había sido uniformemente seca durante todo el tiempo, ahora se había vuelto fría. ¿Cómo se atrevía a parlotear sobre viejas historias triviales a un ser tan exaltado, que estaba claramente de muy buen humor? Incluso mientras le guiaba por la puerta trasera del salón principal, aún en construcción, no dejaba de mirar ansiosamente a Cárcel, atormentado por el autorreproche.</p>
+<p>Bajo su radiante cabello rubio se escondía un rostro esculpido por un maestro artesano durante más de doce años, una estatura imponente, un físico perfectamente formado... De la cabeza a los pies, estaba esculpido a la perfección, sin dejar ni un centímetro de sobra, y sin embargo era un hombre de gran nobleza, que rezumaba una nobleza casi excesiva.</p>
+<p>Aunque Lourdess había probado los límites de la riqueza pintando retratos para nobles y ricos en Oligarquia, nunca en su vida había visto a un hombre tan llamativamente guapo como el que tenía ante sí, ni a un noble que pareciera tan profundamente noble.</p>
+<p>Los paladines que custodiaban las rutas comerciales habían nacido todos en familias de renombre en sus países de origen; no todos los caballeros de noble cuna poseían tal aura.</p>
+<p>Percibió un aire algo prepotente en la boca impasiblemente cerrada de Cárcel y apartó la cabeza en silencio. Sin embargo, el silencio, solo roto por los pasos en el pasillo estrecho y oscuro, le parecía insoportable. Al poco tiempo, Lourdes habló con cautela.</p>
+<p>—No se trata de camaradería, pero el elegido del joven Duque Escalante, Emiliano, tiene un talento verdaderamente excepcional. De hecho, tanto es así que a mí mismo me resulta difícil acercarme a él... De verdad, por favor, transmita al joven Duque que no se arrepentirá.</p>
+<p>—...</p>
+<p>—Fue una suerte poder aprovechar su talento para llegar a Bilbao. Incluso cuando apenas tenía veinte años, Emiliano poseía una habilidad que rivalizaba con la de cualquier pintor de renombre. A veces, incluso me preguntaba si el muchacho no era un genio...</p>
+<p>—¿Ha estado alguna vez en Calstera?</p>
+<p>—¿Perdón?</p>
+<p>—Ah, bueno. Supongo que no tiene sentido preguntártelo.</p>
+<p>—Bueno... ¿Se refiere a Calstera, la ciudad costera? ¿Dónde está el puerto naval?</p>
+<p>—Sí.</p>
+<p>—Yo no, pero... Emiliano visitó a unos parientes en esa zona un par de veces. Ah. Ahora que lo pienso, ahí es donde está destinado el joven Duque Escalante, que está en la marina.</p>
+<p>Cárcel observó en silencio cómo un hombre aparecía al final del pasillo. Su cabello castaño claro, teñido por la luz que se filtraba a través de la puerta entreabierta, y entonces.</p>
+<p>—Ah. Ese es mi amigo.</p>
+<p>Sus ojos débiles, que una vez había odiado. Su rostro fugazmente hermoso.</p>
+<p>—Dudo que sea capaz de hablar correctamente cuando vea al caballero. Cuando escuché la noticia por primera vez, me sentí tan abrumado por el honor que palidecí y sentí que me desmayaba.</p>
+<p>Emiliano.</p>
+<div class="separador">━━━━━━ ◦ ❖ ◦ ━━━━━━</div>
+<p>El pasillo largo y estrecho conducía al centro de la gran capilla. Una pequeña puerta se abría aproximadamente a mitad de camino entre el vasto altar y la nave alargada que conectaba con la Puerta del Perdón, por la que pasaban los fieles.</p>
+<p>Cárcel inclinó ligeramente la cabeza al entrar por la puerta que utilizaban los jóvenes sacerdotes y monaguillos. La puerta se cerró detrás de él.</p>
+<p>Por un momento, no miró a Emiliano, sino que observó la capilla. Mientras Cárcel observaba en silencio la luz multicolor que se filtraba por las altas vidrieras o el techo, en su mayor parte gris, sin adornos ni pinturas, Emiliano se quitó lentamente el delantal de trabajo y lo dobló.</p>
+<p>Cárcel pronto lo adelantó y se dirigió hacia el altar.</p>
+<p>Las esculturas de los ocho apóstoles, colocadas en cada pilar a lo largo de la pared, los miraban desde arriba. Una única y enorme escultura adornaba toda la pared detrás del altar, con un marco meticulosamente acabado como un marco sin cuadro. Una escalera que conducía al techo revelaba un banco de trabajo, instalado en lo alto, del tamaño de una pequeña habitación, lo suficientemente grande como para que varios hombres trabajaran en él simultáneamente.</p>
+<p>Contempló la pintura, terminada con colores brillantes que se extendían como llamas, comenzando por el lugar donde estaba instalado el banco de trabajo de Emiliano. Formaba parte de una colosal pintura sagrada que se elevaba aún más. La pared de piedra gris, desprovista de color, continuaba el contorno, que a su vez se conectaba a la perfección con el contorno dibujado para la magnífica escultura de abajo.</p>
+<p>—Impresionante.</p>
+<p>—... Gracias.</p>
+<p>—Será aún más espléndido dentro de cinco años.</p>
+<p>—Sí. Probablemente por entonces.</p>
+<p>Su voz, tan suave como su apariencia, era rígida y tensa. ¿Estaba abrumado por la gloria, como sugería su amigo? ¿O estaba nervioso, como su amigo, al enfrentarse por primera vez a un miembro de la gran casa noble?</p>
+<p>Cualquier razón que se pudiera imaginar parecería plausible, pero ninguna era la respuesta. No era la primera vez que se veían.</p>
+<p>—¿Tienes alguna conexión con Calstera?</p>
+<p>—...</p>
+<p>—Hace tres años, ah. Según el calendario, eso sería hace cuatro años ahora. Viajaste desde Oligarquia para colocar allí una medalla, una que ni siquiera estaba a la venta.</p>
+<p>No hubo respuesta. Cárcel se dio la vuelta, con el altar justo delante de él. Una camisa de lino azul claro y descolorida, manchada de pintura seca y aceite, que dejaba ver viejos estampados debajo; un flequillo castaño rojizo revuelto que le ocultaba la frente; y un delantal sucio que agarraba con fuerza en la mano.</p>
+<p>Bajo las mangas remangadas hasta los codos, sus brazos estaban tensos, con músculos secos, esforzándose con fuerza. Miró fijamente los nudillos del pintor, blancos por el esfuerzo, antes de levantar la vista.</p>
+<p>Seguía teniendo ese rostro repugnantemente limpio, como si el mundo fuera sucio. Cárcel abrió la boca, casi con ganas de reír.</p>
+<p>—¿También estuviste en Pérez?</p>
+<p>—...</p>
+<p>—Antes de venir a Calstera. Por ejemplo...</p>
+<p>—... No. Solo he oído hablar de ello, nunca he estado allí.</p>
+<p>Eso indicaba su intención de hablar del “ahora”. Cárcel tampoco tenía ganas de dar el primer paso hacia el precipicio, sabiendo muy bien que era un abismo. Lanzó una mirada indescifrable a los ojos de Emiliano.</p>
+<p>—Hace ocho y cuatro años.</p>
+<p>Como si no hubiera oído la respuesta de que no había estado allí, él también habló del “ahora”. Aunque sabía, en realidad, que “esa persona de aquella época” ya no existía.</p>
+<p>Desde el año en que Inés cumplió dieciséis años, hace ocho años, hasta el año en que cumplió veinte, hace cuatro años. Ese periodo en el que no solo había vivido una vida exclusiva del mundo, sino que había desaparecido por completo de él.</p>
+<p>La soledad de Pérez, que nunca había tenido justificación, valor, necesidad, razón o cualificación para que nadie la conociera en primer lugar.</p>
+<p>El pintor, después de todo, reside en una historia mucho más antigua que esa. ¿Estuvo allí también en Pérez? ¿Qué había significado al principio ese comentario lanzado al azar, como un cuchillo arrojado al suelo? Cárcel se conocía a sí mismo.</p>
+<p>¿Estuvo allí en Pérez? Por ejemplo, en ese antiguo relato, como el delirio de un loco, hace mucho, mucho tiempo. En los días en que la hija de Valeztena, prometida desde hacía mucho tiempo al Príncipe Heredero, apenas le quedaban cien días para su boda en el castillo de Pérez. Cuando era un simple ayudante del pintor, que se atrevió a acudir por orden real para pintar su retrato. Ese hombre humilde.</p>
+<p><span style="font-style:italic">¿Recuerdas que eras tú?</span></p>
+<p>Cárcel vio al hombre allí de pie, viejo y curtido como un mural costero erosionado por el viento, inmóvil y en silencio.</p>
+<p>Incluso dejando de lado ese significado inicial, era ridículo. Incluso sin una historia tan absurda, su aspecto ya era ridículo. Hablando del presente, más aún, él conocía las palabras que él mismo no se atrevía a pronunciar.</p>
+<p><span style="font-style:italic">¿Se volvieron a encontrar esta vez? Aquella época, aquella era, aquella edad, dedicados el uno al otro...</span></p>
+<p>—... Aunque fuera en cualquier otro momento, nunca he estado allí.</p>
+<p><span style="font-style:italic">¿Se volvieron a encontrar? ¿Se aman?</span></p>
+<p><span class="texto-gris">—No podemos aceptarlo mientras residamos en el santuario de Bilbao. Sin embargo, dado el excepcionalmente largo período de apoyo que recibimos anteriormente, y que apenas hemos recompensado... tenemos la intención de volver a su mecenazgo a partir de entonces.</span></p>
+<p><span class="texto-gris">—...</span></p>
+<p><span class="texto-gris">—Tanto Emiliano como yo.</span></p>
+<p><span style="font-style:italic">Porque así había sido desde el principio.</span></p>
+<p><span style="font-style:italic">Entonces, ¿me elegiste ahora? Porque necesitabas a un hombre más fácil de descartar que el Príncipe Heredero. Un hombre al que reclamar por su nombre y luego dejar de lado. Un hombre que te mantuviera lejos de tus padres, ese hombre lejos de tu familia...</span></p>
+<p><span style="font-style:italic">Porque necesitabas a un hombre que te liberara de forma segura.</span></p>
+<p><span style="font-style:italic">Para poder volver por completo a tu amor.</span></p>
+<p><span class="texto-gris">—Lo decía en serio cuando te dije que no te preocuparas por con quién te reunías. De todos modos, no me interesas...</span></p>
+<p>La pregunta que se le había hecho a Emiliano antes que a él ahora se la hacía al rostro tranquilo que se había acurrucado en sus brazos al amanecer en Mendoza.</p>
+<p><span style="font-style:italic">Inés, mi pobre Inés...</span></p>
+<p><span style="font-style:italic">Entonces nunca debiste elegir a un desgraciado como yo. Esta vez, debí haber evitado que me conocieras. Debí haber evitado que conocieras la plenitud del momento en que me abrazaste, la emoción de tu beso y tu sonrisa.</span></p>
+<p><span style="font-style:italic">Lo que significa tenerte. Lo que significa ser tuyo.</span></p>
+<p><span style="font-style:italic">Lo que se siente al ser elegido por ti. Qué maldita bendición es que, por fin, me quieras.</span></p>
+<p><span style="font-style:italic">Debería haber impedido que lo supieras todo. Inés, para no volver a amarte...</span></p>
+<p><span style="font-style:italic">Debería haber alejado de ti a alguien como yo.</span></p>
+<p>Cárcel soltó una risa ahogada. Sus hermosos labios se torcieron en una mueca de autoironía y luego se volvieron fríos.</p>
+<p>Cuatro años de Pérez, en los que ese hombre nunca volvió a poner un pie “otra vez”.</p>
+<p>—... Si no hubieras estado allí durante esos cuatro años, significaría que Inés solo te amaba a ti.</p>
+<p>—...</p>
+<p>—O tal vez te estaba conmemorando, todavía muy vivo y bien, nada muerto.</p>
+<p>—Lord Escalante.</p>
+<p>—¿Me recuerdas?</p>
+<p>En lo que ya era un espectáculo ridículo, finalmente estiró el pie hacia el precipicio.</p>
+<p>El hombre que lo había guiado hasta allí nunca supo su verdadera identidad, pero se dirigió al caballero —presentado simplemente como un noble recadero de la casa Escalante— como “señor Escalante”, como si fuera lo más natural del mundo. Insistió en la pregunta como un estrangulamiento, pero la respuesta no fue diferente de la que ya había oído.</p>
+<p>—...</p>
+<p>Esos ojos marrones, obedientes y dóciles, se encontraron con los suyos, manteniendo un silencio que parecía resistencia. Como si no pudiera decir nada. ¿Le preocupaba poner a Inés en una situación difícil? ¿Ahora? Cárcel exhaló bruscamente y volvió a reír.</p>
+<p>Como si supiera cómo los hombres persistentes sondearían a los antiguos amantes de sus esposas, aprovechando viejos asuntos para cometer cualquier acto... Sí. Era un mundo lleno de tales necios.</p>
+<p>Había que considerarse afortunado de que su cabeza torpe poseyera siquiera ese grado de precaución. Que tuviera el ingenio para sospechar y protegerse de él. Que no hubiera agarrado a Inés por el tobillo y la hubiera arrastrado fuera de nuevo, que no se hubiera escapado a Pérez hacía tiempo para susurrarle palabras bonitas, que no se la hubiera llevado de nuevo...</p>
+<p>A ese remolino, toda su vida...</p>
+<p>Cárcel tragó saliva para calmar un dolor de cabeza agudo y recordó el recuerdo congelado en la oscuridad donde no podía ver nada. Era una sensación exasperante. Era ridículo, incluso infantil.</p>
+<p>Esa criatura débil y tonta, ese hombre humilde e insignificante se le resistía. Para proteger a Inés. Atreviéndose a afirmar que la protegería de él... La protegía por el bien de Inés. Como si pudiera hacerle daño, como si ningún hombre se preocupara por ella más que él, todavía.</p>
+<p>Como si la amara.</p>
+<p>Cárcel acortó la distancia entre ellos.</p>
+<p>—Emiliano.</p>
+<p>—...</p>
+<p>—¿Cuánto recuerdas de mí?</p>
+<p>Lo mejor es no saber la respuesta antes de poder saberla.</p>
+<p>No saber nunca del amor de Inés, su amor tan real, esa cosa terrible. No saber nunca que este matrimonio comenzó completamente en la falsedad.</p>
+<p>Nunca saber que ella, en realidad, seguía sin desearlo.</p>
+<p>—... Lord Escalante, yo...</p>
+<p>Y si ahora extendiera la mano para estrangularlo, el antiguo amor de Inés moriría como un insecto aplastado bajo una bota.</p>
+<p>Cárcel pensó en lo fácil que sería matar a Emiliano allí mismo. Lo más ridículo era que, si Emiliano no hubiera fingido siquiera la más mínima consideración por la posición de Inés, realmente le habría roto el cuello.</p>
+<p>Si el hombre al que “Inés” había amado con toda su juventud no hubiera sido más que eso. Si ese hombre aún no consideraba a Inés como su posesión más preciada. Apenas podía imaginar perdonarlo.</p>
+<p>Pero incluso si no fuera ese tipo de hombre.</p>
+<p>Ese débil que ni siquiera podía proteger su propia vida. Ese hombre débil que no podía proteger a su propia esposa...</p>
+<p><span style="font-style:italic">Ah.</span></p>
+<p>—... ¿Qué recuerdas?</p>
+<p>Su esposa.</p>
+<p>La esposa de Emiliano, Inés.</p>
+<p>La falsa Juana del pintor.</p>
+<p>Cárcel la recordó de repente, ya no como su esposa, sino como la “Juana” de Sevilla que había esperado al pintor en el pequeño puerto, acunando a un recién nacido. <span style="font-style:italic">Juana. Juana... </span>Una sonrisa vacía se le escapó, como el aire que se escapa. El pequeño niño en sus brazos.</p>
+<p>Ese niño que se parecía perfectamente al pintor y a Inés. Ese niño que, al verlo, se echó a reír, ajeno al sufrimiento de sus padres.</p>
+<p><span style="font-style:italic">¿Qué había sido de ese niño? Inés...</span></p>
+<p>La niebla se disipó brevemente y luego volvió a asentarse.</p>
+<p>—Tengo la desgracia de recordar todo lo que pasó, señor Cárcel.</p>
+<p>—…</p>
+<p>—Y me dijeron que a eso se le suele llamar castigo.</p>
+<p>—…</p>
+<p>—Porque la mayor recompensa de la muerte es el olvido.</p>
+<p>Emiliano habló en voz baja, contemplando la colosal estatua del apóstol que se veía por encima del hombro de Cárcel.</p>
+<p>El apóstol Anastasio, el mensajero divino de ojos cerrados, los observaba con los brazos cruzados sobre el pecho, como un sarcófago depositado en una tumba subterránea. Tal y como se describe en las escrituras sobre su primera muerte: de pie, pero como un muerto; tumbado, pero como un vivo.</p>
+<p>La figura del apóstol, meticulosamente esculpida hasta los pliegues de la larga túnica que cubría sus pies, la forma de sus párpados y pestañas bajados, parecía casi humana en su grandeza y, por lo tanto, divina. Los ojos color avellana, que habían estado buscando en el rostro tallado y pulido como si buscaran algún rastro, finalmente se posaron en Cárcel, que estaba frente a él.</p>
+<p>—Yo sin embargo, no recibí ningún castigo...</p>
+<p>—...</p>
+<p>—Morí voluntariamente, sin recompensa, y sigo sin ser liberado.</p>
+<p>Cárcel recordó el sol de Sevilla golpeando el cabello de Emiliano, la luz del sol reflejándose en las olas rompientes. Recordó haber sentido el estruendo de los cascos de los caballos, haciendo vibrar la tierra desde lejos, sintiéndolo primero en los dedos de los pies antes que en los oídos, y recordó el olor a sal que traía el viento del oeste.</p>
+<p>Memoria. Conque memoria.</p>
+<p>—Me atreví a preguntarme si usted también habría sufrido tal castigo.</p>
+<p>—... Absurdo...</p>
+<p>—¿Vió al apóstol detrás de usted?</p>
+<p>—...</p>
+<p>—¿Recuerda el momento en que murió por última vez?</p>
+<p>Una mirada, más aguda que nunca, lo atravesó.</p>
+<p>—Yo solo conservo un único recuerdo.</p>
+<p>—... ¿Lo recuerdas todo?</p>
+<p>—Solo los acontecimientos que ocurrieron en mi insignificante vida.</p>
+<p>—Porque así lo deseaste, lo recuerdas todo. ¿Desde cuándo?</p>
+<p>—Desde el principio.</p>
+<p>—...</p>
+<p>—Desde el momento en que no me pasó nada, excepto que “renací” en este mundo.</p>
+<p>Cárcel percibió el intenso viento que había barrido momentáneamente el frágil rostro de Emiliano.</p>
+<p>Esos ojos que ardían con un deseo desesperado, esperando que él fuera como él. Ese egoísmo fugaz y desesperado que había oscurecido la luz bondadosa. Y entonces.</p>
+<p>—... Usted no, ¿verdad?</p>
+<p>—...</p>
+<p>—Así que solo recibió la misericordia de un sueño.</p>
+<p>El profundo y amable alivio que sintió cuando, irónicamente, confirmó por fin que “no era como él”.</p>
+<p>—Porque Su Excelencia no fue tan tonto como un miserable como yo.</p>
+<p>—...</p>
+<p>—Ni tampoco tomó nunca una decisión equivocada.</p>
+<p>¿Qué era esa desesperación que nubló esos ojos bondadosos por un instante fugaz, como si estuvieran hechizados? Este tonto parecía alguien atrapado en una isla desierta durante décadas, esperando que apareciera cualquier alma viviente.</p>
+<p>Que algún día, incluso desde lejos, apareciera un barco; que ese barco se acercara; que, si no se detenía allí, al menos naufragara y llegara a la costa; que apareciera alguien que comprendiera esa soledad insoportable; que ellos también estuvieran atrapados en esa prisión, incapaces de salir; que él ya no estuviera solo... Aunque fuera el marido de la mujer que amaba, aunque fuera un hombre que deseaba su muerte.</p>
+<p>Esa hambre insoportable. Una soledad similar al hambre. Un instinto similar a la supervivencia.</p>
+<p>—Como era de esperar, Lord Escalante es siempre el caballero más espléndido.</p>
+<p>Emiliano volvió a tener la mirada clara. Ojos en los que todo había desaparecido en un instante. Ojos controlados únicamente por la razón, por la buena voluntad.</p>
+<p>Un asombro sobrecogedor. El alivio de no haberlo hecho.</p>
+<p>—Dios debe de quererlo mucho.</p>
+<p>Cárcel se limpió el rostro contorsionado y soltó una risa hueca. <span style="font-style:italic">Ese desgraciado ni siquiera se da cuenta de lo miserable que me hace sentir. Ese desgraciado, cómo me hace sentir...</span></p>
+<p>—... No entiendo ni una sola palabra de lo que balbuceas. Aun así. Lo único que se me ocurre es...</p>
+<p>—Si no se sabe que se ha renacido, eso es una bendición de oportunidad.</p>
+<p>—...</p>
+<p>—Si no hubiera renacido, sería una bendición aún más perfecta.</p>
+<p>—...</p>
+<p>—Si el tiempo no se hubiera revertido y no se hubiera visto arrojado al centro de la vida, eso también significaría que es inocente y sin pecado. Y, sin embargo, si hay recuerdos que se filtran en su mente, sueños...</p>
+<p>—...</p>
+<p>—Esta vez, Dios tiene la intención de ayudarlo.</p>
+<p>Se le cortó la respiración. Era exasperante que esos ojos, que brillaban con tanta devoción piadosa, pertenecieran a alguien que no había hecho más que vomitar herejías todo este tiempo. Esos ojos que decían “Te ayudaré”. ¿Sabían lo que quería hacer?</p>
+<p>Enterrar la respuesta para siempre. Destruir el lugar al que Inés podía regresar.</p>
+<p><span style="font-style:italic">Si supieran siquiera un poco del yo que quería extinguir esa luz...</span></p>
+<p>—Lo siento, pero eso suena una completa locura.</p>
+<p>—Lo sé.</p>
+<p>—Y parece que yo estoy aún más loco.</p>
+<p>Apretó los dientes y miró fijamente el altar vacío. Como una sola flor que florece en medio de una densa maleza, solo el Dios primigenio pintado por Emiliano poseía color sobre las paredes de piedra completamente desnudas.</p>
+<p>Cárcel miró con ira a ese Dios. Era una blasfemia que nunca había cometido en su vida.</p>
+<p>—... Desde cierto momento, han aflorado recuerdos fragmentados. Es extraño llamarlos recuerdos de cosas que nunca he experimentado, pero, curiosamente, se sienten vívidos en el momento. Como si estuviera allí, puedo sentir el aire, oler los aromas, incluso oír los sonidos lejanos que trae el viento. Luego, se cortan abruptamente. Como si se apagara una luz.</p>
+<p>—...</p>
+<p>—Cuando alguien intentó matarme, me di cuenta de que “aquella vez” también había sido así.</p>
+<p>—...</p>
+<p>—El cuadro de Sevilla me abrió la cabeza por un momento. Sevilla, sí...</p>
+<p>—...</p>
+<p>—Estabas en Sevilla aquel día, ¿verdad?</p>
+<p>—…</p>
+<p>—El día que moriste.</p>
+<p>Habló como si expulsara un suspiro reprimido. Emiliano asintió en silencio.</p>
+<p>—Era un pequeño puerto que había visitado muchas veces antes. No tenía nada de nuevo. Sin embargo, extrañamente, a “mí” me resultaba desconocido. Lo recordaba con tanta claridad, pero no era la Sevilla que yo conocía.</p>
+<p>—...</p>
+<p>—Digo cosas que nunca he dicho. Esté con quien esté, digo cosas que nunca he oído. Absurdamente, Inés era la esposa de Óscar. Óscar me habló de su “esposa”.</p>
+<p>—...</p>
+<p>—Inés ni siquiera estaba visible, pero allí estaba yo, presenciando ese espectáculo delirante sin entender nada... Ridículamente, supe que la esposa de la que él alardeaba era Inés. En ese mismo instante.</p>
+<p>Cárcel giró lentamente la cabeza para mirar a Emiliano. La mirada que le dirigió era más respetuosa que la mirada rebelde que había fijado en los cielos.</p>
+<p>Emiliano mostró por primera vez una expresión de auténtica sorpresa.</p>
+<p>—¿Es algo que no recuerdas? O...</p>
+<p>—...</p>
+<p>—¿Es una historia que nunca has oído en tu memoria?</p>
+<p>—... Todo lo que sé es una sola vida de poco más de veintidós años. Cuando conocí a la señorita Inés, ella estaba a punto de convertirse en Princesa Heredera...</p>
+<p>—Sí. Yo también lo vi. Un día estaba parloteando sobre su “prometida”. Lo extraño es que, aunque ahora soy el marido de Inés...</p>
+<p>—...</p>
+<p>—Sentí como si mi mente diera vueltas. Al ver a Óscar, que apenas parecía tener diecisiete o dieciocho años, naturalmente supuse que Inés se casaría con él pronto.</p>
+<p>—...</p>
+<p>—Ahora, al mirar a Óscar, que es más bajo que yo, de repente me invadió una terrible desesperación tan densa que me costaba respirar, volviendo a ser ese niño extraño...</p>
+<p>Como un trueno, todas las emociones de aquel joven se estrellaron contra su cabeza. Sin embargo, él —o más bien, el chico de catorce años que era entonces— no podía entender su propia desesperación.</p>
+<p>Por qué le consumía tanto. Por qué se desesperaba por algo que ya sabía perfectamente. Inés Valeztena, a quien ni siquiera le gustaba especialmente...</p>
+<p>—Todo estaba fragmentado y nada encajaba. Así que finalmente pensé que me estaba volviendo loco.</p>
+<p>—...</p>
+<p>—La primera vez que imaginé tu rostro fue un día en que de repente vi un cuadro de Sevilla. Era claramente un rostro que nunca había visto antes, pero en el momento en que lo imaginé, sentí un deseo irrefrenable de matar a ese miserable bastardo.</p>
+<p>—...</p>
+<p>—Juro que nunca te había visto antes, pero tu cabello ensangrentado, tus rasgos, la forma en que me mirabas... Ese rostro tuyo, tan claro solo en mis irritantes delirios, está aquí. En Bilbao.</p>
+<p>—Señor Cárcel.</p>
+<p>—Entonces tú debes ser la prueba de que no estaba loco.</p>
+<p>La imagen de Inés asfixiándose como alguien sumergido en el agua, esos cuatro años, todo lo que no podía entender parecía converger en un solo sentimiento.</p>
+<p>Ella se había enfrentado a él en aquel pequeño puerto rural. Sosteniendo a su hijo. Se le cortó la respiración. Inés sostenía al hijo de otro hombre, no el suyo. Inés mirando a su “marido”...</p>
+<p>La mera presencia de Emiliano ante él demostraba que toda esa escena alucinatoria era real.</p>
+<p>La historia seguía envuelta en una niebla negra. Sin embargo, la respuesta era clara.</p>
+<p>—Supongo que soy la prueba de que no se ha vuelto loco.</p>
+<p>Inés amaba al hombre que tenía delante.</p>
+<p><span style="font-style:italic">Pensé que quizá tú también me amarías. Esa noche, ese amanecer... Cada expresión que mostrabas, tu calor, tus ojos fijos en mí, tus manos acariciándome... Todo parecía hablar de amor. O al menos de algo parecido al amor. Qué tú también...</span></p>
+<p><span class="texto-gris">—Aun así, esta vez te reconocí...</span></p>
+<p><span style="font-style:italic">Yo podría haberte reconocido.</span></p>
+<p><span class="texto-gris">—Quiero tener un hijo pronto, Cárcel.</span></p>
+<p><span style="font-style:italic">Ah.</span></p>
+<p><span class="texto-gris">—Esta vez lo digo en serio. </span></p>
+<p><span style="font-style:italic">Ah...</span></p>
+<p>Cárcel se sumió en un aturdimiento, con lágrimas cayéndole por las mejillas. Tenía la cara completamente mojada. Sentía que Emiliano lo miraba estúpidamente. Pero Inés, más lúcida que el hombre que tenía delante.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—... Escalante, ¿has venido a matarme? Como el perro de Óscar.</span></span></p>
+<p>Inés, apretando a su hijo contra el pecho, lo miró como si fuera a matarla. Ese día lo había llamado el perro de Óscar. Como si fuera a matar a su hijo. Como si no fuera más que un asesino.</p>
+<p>De verdad, como si creyera que podía matar a su hijo. Su hijo. El hijo nacido de la sangre y la carne de Inés Valeztena...</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Si Óscar todavía me necesita, no te atrevas a tocar un solo cabello de la cabeza de mi marido o de mi hijo. Yo también podría matarme. Aunque, por supuesto, para ti sería más fácil que me matara.</span></span></p>
+<p><span style="font-style:italic">Dijiste que me amabas.</span></p>
+<p><span style="font-style:italic">¿Cómo pudiste pensar que algo así era posible?</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Si matas a mi familia, solo arrastrarás mi cadáver a Óscar.</span></span></p>
+<p><span style="font-style:italic">Incluso sin tus amenazas, no habría puesto un dedo sobre este chico. Porque es el hombre al que amas. El hombre por el que darías tu vida por amor.</span></p>
+<p><span style="font-style:italic">Las palabras que, tontamente, le ahorré a tu marido no salieron de inmediato. Que lo había encontrado antes que el Príncipe Heredero, antes que tu propio hermano. Que había salvado a ese estúpido idiota y lo había dejado escapar.</span></p>
+<p>El rostro desesperado de Inés, llevada al límite, era hermoso. La visión de esa mujer con ropas raídas que nunca había llevado antes, con los ojos llenos de hostilidad mientras lo miraba fijamente, ella, que amaba a alguien tan profundamente, era dolorosamente hermosa.</p>
+<p><span style="font-style:italic">No podía soportar los celos. No podía soportar envidiar a este hombre humilde. Así que no me atreví a hacerle daño. No pude obedecer la orden.</span></p>
+<p>De principio a fin.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—... Lo siento, Cárcel. Últimamente estoy muy nerviosa. El nombre de este niño es Luca.</span></span></p>
+<p>En el momento en que pronunció el nombre del niño, una breve luz iluminó el rostro árido de Inés Valeztena.</p>
+<p>Ah. Así que eso era el amor.</p>
+<p>La conciencia regresó tan bruscamente como una llama. Cárcel abrió los ojos, entrecerrándolos. Era una habitación pequeña en la que se podían ver las paredes y todo el techo de un solo vistazo.</p>
+<p>Una sala de oración, tal vez. La ventana del tamaño de la palma de la mano, situada en la parte superior de la pared, estaba cerca del techo y, aunque la luz que entraba formaba una línea recta, era tenue, como teñida por la puesta de sol.</p>
+<p>Se frotó la cara demacrada, dudando entre levantarse o quedarse tumbado, y luego volvió a recostar la cabeza. Se sentía mareado. Su cuerpo parecía estar en mal estado. Una cosita miserable, hasta el último detalle. Tenía el estómago revuelto, como si fuera a vomitarlo todo en cualquier momento si se atrevía a levantar la cabeza, aunque en realidad no había comido lo suficiente como para vomitar nada.</p>
+<p>—¿Inés es como tú?</p>
+<p>Cárcel se dirigió a Emiliano, que estaba sentado en la oscuridad.</p>
+<p>—¿Empezando de nuevo desde el principio, como tú? ¿Recordando todo...?</p>
+<p>—No.</p>
+<p>—¿Cómo lo sabes?</p>
+<p>Cárcel replicó con sarcasmo. Él había sido quien había preguntado en primer lugar.</p>
+<p>Emiliano sonrió en silencio.</p>
+<p>—Mis disculpas... Es solo que la forma en que lo ha dicho ahora mismo se parecía mucho a la de la señorita Inés.</p>
+<p>—...</p>
+<p>Mientras Cárcel lo miraba en silencio, preguntándose si se trataba de una burla, Emiliano se acercó a la luz y volvió a sonreír. Como diciendo que no.</p>
+<p>—No me estaba burlando de usted.</p>
+<p>—...</p>
+<p>—“¿Te estás burlando de mí?” dos veces seguidas... Incluso pensando así, se parece a la señorita Inés.</p>
+<p>—...</p>
+<p>—¿Es cierto que las parejas casadas se vuelven parecidas?</p>
+<p>Solo con mirar ese rostro amable, volvió a sentir náuseas. Más precisamente, había sido así durante mucho tiempo, cada vez que esa expresión aparecía en su rostro, la que le hacía pensar: “Apuesto a que a Inés le habría gustado eso”.</p>
+<p><span style="font-style:italic">Esos ojos claramente aún amaban a Inés. ¿No era odioso? Aunque aún recibiera el amor de Inés, nunca lo sabría. En cuanto a mí, ni siquiera me atrevía a ver su rostro, aunque quisiera. Y ahora, su marido estaba frente a mí.</span></p>
+<p><span style="font-style:italic">Y luego decir que yo y tu esposa nos parecemos tanto.</span></p>
+<p>—... A Inés no le gustaría oír eso.</p>
+<p>—No importa. Ella no puede oírlo.</p>
+<p>Emiliano respondió simplemente, sonriendo, y luego suavizó gradualmente su expresión mientras respondía.</p>
+<p>—Y la señorita Inés, ella no se parecería a mí.</p>
+<p>—¿Cómo lo sabes?</p>
+<p>—... Si tengo que ser preciso, me parezco mucho más al señor Cárcel. Quizás seamos parecidos.</p>
+<p>Cárcel se estremeció involuntariamente y luego borró la expresión de irritación de su rostro. Emiliano miró fijamente sus rodillas, con la voz quebrada.</p>
+<p>Como si hablara de una profunda desgracia, de una verdad desgarradora.</p>
+<p>—Dado que la señorita Inés no tuvo la misma oportunidad que “nosotros”, sí.</p>
+<p><span class="texto-gris">—Si no se sabe que se ha renacido, eso es una bendición de oportunidad.</span></p>
+<p>“Desde el momento en que no me pasó nada, excepto que “renací” en este mundo”. La clara voz de Emiliano se arremolinó en su mente confusa.</p>
+<p>—Por ejemplo, la oportunidad de renacer.</p>
+<p>—...</p>
+<p>—La oportunidad de olvidar. La oportunidad de empezar de nuevo. Por lo tanto, la oportunidad de no renacer nunca más, la liberación...</p>
+<p>—Habla más claro.</p>
+<p>—Sí. La señorita Inés no habría obtenido nada de eso.</p>
+<p>Cárcel entrecerró los ojos.</p>
+<p>—Dijiste que recordar era el castigo.</p>
+<p>—Sí.</p>
+<p>—Y tú te “ofreciste voluntario” para ello.</p>
+<p>—Sí.</p>
+<p>—No lo entiendo. Si tú obtuviste esa oportunidad, entonces Inés también la obtuvo. Recordar como tú, empezar de nuevo como tú...</p>
+<p>—... No. Eso es incorrecto. Mi vida comenzó de nuevo desde el principio.</p>
+<p>Los labios de Emiliano se crisparon en silencio varias veces, como si no se atreviera a hablar, antes de levantar lentamente la mirada, que había estado fija en el suelo.</p>
+<p>—La señorita Inés nunca ha renacido. Simplemente repite ciertos segmentos de su vida. Como alguien que no puede despertar de una pesadilla.</p>
+<p>—...</p>
+<p>—Eso es todo.</p>
+<p>Su respiración se hundió profundamente en su pecho y sintió cómo le subía por la garganta como hielo. Emiliano permaneció extrañamente distante.</p>
+<p>—Hubo momentos en los que no podía entender a la señorita Inés. Ella mencionaba casualmente alguna vieja historia trivial, pero siempre me parecía un relato del futuro... Por supuesto, la mayoría eran historias cortesanas que escapaban a mi humilde comprensión. En un momento dado, era tan vivaz como cualquier chica de dieciséis años, pero al siguiente era como si estuviera esperando el día de su muerte...</p>
+<p>—...</p>
+<p>—...Como si lo estuviera deseando. No podía evitar sentir una sensación de disonancia. No era algo que no pudiera comprender debido a mi baja cuna o mi ignorancia...</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Emiliano. Puede que esté loca.</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Por qué dice eso de repente?</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Empiezo a pensar que todo esto también podría ser un sueño. Tú pareces un sueño... Temo que un día pueda abrir los ojos de repente y encontrarme en Mendoza.</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—...</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Tengo miedo de volver a abrir los ojos y encontrarme atrapada en ese fango asqueroso. Miedo de despertar viva en el palacio. Miedo de que tú, de que este momento, puedan desaparecer. Miedo de no haber muerto entonces, miedo incluso de que eso también fuera un sueño...</span></span></p>
+<p>Emiliano podía recordarla cada vez que cerraba los ojos.</p>
+<p>Los momentos en que su voz lastimera lo envolvía, partiéndole el pecho; cuando ella no lo reconocía, con los ojos nublados y rebosantes de un odio escalofriante; cuando incluso sus momentos más felices se derrumbaban ocasionalmente en convulsiones, como si los persiguieran; los momentos en que ella lo miraba con ojos claros, sin recordar nada por la mañana, y sonreía feliz.</p>
+<p>Esa pobre chica, que aún no había cumplido los veinte. La compasión desgarradora.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—... ¿Le teme a Su Excelencia el Duque?</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—No.</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Le teme a su hermano?</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Luciano es la persona menos aterradora en mi mundo. Era mi único aliado. Es la familia que más quiero...</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Incluso más que a mí?</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Sí.</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Es bastante triste ser huérfano y solo tenerla a usted. Entonces, ¿a qué le teme?</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Luciano es un hermano que moriría por mí.</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—...</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Ese ha sido siempre mi mayor temor, Emiliano.</span></span></p>
+<p><span style="font-style:italic">Que Luciano pudiera morir. Que yo pudiera matar a Luciano...</span></p>
+<p><span style="font-style:italic">Ese miedo me hace temer volver a ese lodazal por mi propio pie.</span></p>
+<p>—... Al recordar esa sensación de incongruencia, no parecía la historia de una sola persona. Al menos, no parecía la vida de una noble señorita que había vivido solo dieciséis años. Pasamos todo el tiempo huyendo de los soldados privados de la familia Valeztena, no de la corte imperial, pero ella nunca temió a los Valeztena.</p>
+<p>—...</p>
+<p><span style="font-style:italic">Fue pura suerte que te conociera en el momento en que abrí los ojos “de nuevo”. Fue una suerte que huyera contigo antes de convertirme en esclava... antes de que me ataran con la correa...</span></p>
+<p>—Así que, creí que el señor Luciano cortaría la “correa” que más temía la señorita Inés.</p>
+<p>—...</p>
+<p>—Ese yugo. Porque yo no podía hacerlo por mí mismo.</p>
+<p>—¿Incluso si eso significaba tu muerte?</p>
+<p>—Sí. Incluso si eso significaba mi muerte.</p>
+<p>Cárcel frunció el ceño.</p>
+<p>—... Señor Cárcel. ¿Recuerda haberme salvado dos veces?</p>
+<p>—Apenas recuerdo una correctamente.</p>
+<p>Recordaba haberlo perdonado a regañadientes. Recordaba no haber sido capaz de matarlo desde el principio. Y entonces...</p>
+<p>—Pero te salvé. Y tontamente volviste por tu propia cuenta y lo arruinaste todo.</p>
+<p>—Lamento profundamente haberme atrevido a traicionar la amabilidad que me mostró.</p>
+<p>—Ahora lo mencionas...</p>
+<p>—Pensé que nunca volvería a verlo, así que siempre sentí que no había forma de disculparme... pero Dios lo trajo, señor Cárcel...</p>
+<p>—No tiene ninguna gracia...</p>
+<p>—Lo siento, señor Cárcel.</p>
+<p>Verlo inclinar la cabeza tan profundamente, como si toda su fortuna dependiera de esa deuda, solo le hizo sentir un nudo en la garganta. Cárcel escupió sus palabras.</p>
+<p>—Levanta la cabeza. Me importa un comino cualquier deuda que tengas conmigo. Sigue hablando de Inés.</p>
+<p>—Para ello, debo contarle más de mi historia. Me doy cuenta de que puede resultarle tedioso...</p>
+<p>—Eso me imagino.</p>
+<p>Emiliano, acostumbrado a las réplicas sarcásticas de Cárcel como si fueran viejas costumbres con Inés, lo tomó como un permiso tácito. Sus labios, ahora algo pálidos y temblorosos, se movieron varias veces antes de que finalmente lograra hablar.</p>
+<p>—... Cuando morí.</p>
+<p>Cárcel se quedó en silencio. Emiliano se mordió el labio por un momento, como si no pudiera creer que hubiera pronunciado esas palabras. Luego, soltando una risa hueca, continuó.</p>
+<p>—No sé si fue la primera vez. Lo que sí sé es que fue el día en que morí por última vez. Y es una tontería terrible decirlo, pero...</p>
+<p>—...</p>
+<p>—Solo después de morir me di cuenta de que no debería haber muerto.</p>
+<p>—¿Arrepentimiento?</p>
+<p>—No, no era eso... Más precisamente, lo entendí. Al menos, entendí que no debería haber muerto “entonces” o “así”.</p>
+<p>—...</p>
+<p>—Que se había preparado una muerte diferente para mí. “Aprendí” que fue a partir de ahí cuando las cosas se torcieron.</p>
+<p>—Así que ahora dices que viste al apóstol de Dios.</p>
+<p>—Sí. Porque él me lo dijo.</p>
+<p>—...</p>
+<p>—Anastasio. El apóstol de la resurrección.</p>
+<p>Contempló la puesta de sol sobre el rostro de Emiliano. Emiliano continuó con calma.</p>
+<p>—Dijo que mi vida se había desviado de la voluntad de Dios, como una especie de accidente. Que no había vivido una vida completa.</p>
+<p>—Entonces, ¿todos los que murieron jóvenes, o todos los que fueron asesinados injustamente en este mundo, tienen una oportunidad como tú?</p>
+<p>—No. La mayoría se enfrenta a una muerte “preparada”, dijo. Por irracional o injusta que nos parezca. O incluso si cae un villano que merece morir, puede que ese no sea el destino.</p>
+<p>—...</p>
+<p>—Los sacerdotes dicen que todos nacemos pecadores con el pecado original, que este mundo es una gran prisión...</p>
+<p>—... “Esta prisión se construyó para confinar a los pecadores de un mundo superior más allá de nuestro conocimiento, y por lo tanto todos somos pecadores desde que nacemos, cargados con un pecado original que no podemos comprender”.</p>
+<p>Cárcel recitó en voz baja un pasaje del sermón histórico de algún profeta. Emiliano sonrió levemente.</p>
+<p>—Y luego dice: “Vivimos únicamente para regresar al lugar de donde venimos, después de haber cumplido una especie de condena. La muerte es la liberación”. ¿Me estás poniendo a prueba con el pasaje favorito de Inés?.</p>
+<p>—Sabía que lo sabría, señor Cárcel. Debe de haberla observado de cerca.</p>
+<p>—¿...De verdad no te estás burlando?</p>
+<p>—Sí. Por eso, cuando un niño muere joven, los sacerdotes dicen: “El niño se liberó pronto del sufrimiento”. Dicen que es un alma muy buena, que solo recibió un castigo muy breve.</p>
+<p>—Según ellos, la vida es sufrimiento. ¿Es eso incorrecto?</p>
+<p>—No, es correcto. Por lo tanto, aquellos que mueren fuera de la voluntad de Dios aún no han soportado el castigo completo por atreverse a vivir.</p>
+<p>—...</p>
+<p>—No pueden ser liberados, porque no han cometido el pecado original.</p>
+<p>—...</p>
+<p>—Pero si no fue culpa suya, volver a vivir es algo lamentable. El apóstol dijo que Dios es extremadamente misericordioso, por lo que hace que los perdidos olviden el dolor de volver a vivir.</p>
+<p>El olvido.</p>
+<p>—Y dijo que les concede una especie de oportunidad.</p>
+<p>Una oportunidad.</p>
+<p>—Para vivir una vida mejor, para limpiar el pecado original restante y vivir una vida perfecta.</p>
+<p>—...</p>
+<p>—Para evitar repetir la vida de nuevo. Para llegar a una tierra donde se desconoce la agonía de la muerte.</p>
+<p>Cárcel se levantó, abrumado por una extraña premonición. Sintió un mareo que no había experimentado ni siquiera a bordo de la flota. Una sensación peculiar persistía, como si una mano fantasmal le hubiera agarrado la nuca fría y rígida y le hubiera soltado con un violento tirón.</p>
+<p>—Él concedería un único deseo.</p>
+<p>—...</p>
+<p>—Y le rogué que me permitiera recordar todo lo que había vivido con la señorita Inés. Para no volver a hacerle daño nunca más.</p>
+<p>—...</p>
+<p>—Nunca más, para que nunca volviéramos a vernos.</p>
+<p>Emiliano lo miró con ojos sonrientes. Como si esa sola frase lo hubiera liberado de toda clase de soledad.</p>
+<p>—Si el señor Cárcel hubiera tenido la oportunidad, no habría presentado un deseo tan tonto y lamentable al apóstol. A diferencia de esta miserable criatura, para quien lo único que puede hacer por la señorita Inés es simplemente no aparecer.</p>
+<p>—...</p>
+<p>—Por eso siempre lo envidié, señor Cárcel. Lo reverencié aquel día...</p>
+<p>—...</p>
+<p>—Como le dije aquel día, deseaba de verdad que un hombre como usted estuviera al lado de la señorita Inés.</p>
+<p>Poco a poco, la leve sonrisa que se había quedado en las comisuras de los labios de Emiliano se desvaneció.</p>
+<p>—Pero entonces el apóstol me preguntó: ¿sabes que el recuerdo es un castigo reservado exclusivamente a aquellos que se quitan la vida?</p>
+<p>—...</p>
+<p>—Ah. Solo entonces me...</p>
+<p>—...</p>
+<p>—... Me di cuenta de que la Inés de dieciséis años, la que me cogió de la mano ya había muerto antes de venir a mí.</p>
+<p>—...</p>
+<p>—Solo después de soltar esa mano.</p>
+<p>Sus palabras le atravesaron la mente como fragmentos de cristal roto. Cárcel levantó la vista, que se había oscurecido de repente, como si se hubiera caído un telón, tratando desesperadamente de ver a Emiliano. Sintió que Emiliano le agarraba el brazo tembloroso.</p>
+<p>Irónicamente, al sujetarlo se dio cuenta de que su propio cuerpo temblaba. Su visión se negaba a aclararse.</p>
+<p>Algo parecido a Emiliano apareció, pero no era lo mismo que antes. Las palabras se hicieron añicos, y los fragmentos se desmoronaron aún más. Demasiado finos para captarlos. Sus palabras se desvanecieron débilmente, como un sonido lejano.</p>
+<p><span style="font-style:italic">Solo aquellos que se han quitado la vida recuerdan...</span></p>
+<p><span style="font-style:italic">Que Inés,</span></p>
+<p><span style="font-style:italic">ya,</span></p>
+<p><span style="font-style:italic">habiendo muerto,</span></p>
+<p><span style="font-style:italic">antes de venir a mí.</span></p>
+<p>Cárcel se secó distraídamente la cara, ahora completamente empapada en lágrimas. No sentía la sensación de estar llorando, pero su piel estaba húmeda como si se hubiera lavado las manos. La cara de Emiliano seguía siendo invisible. Era como si se hubiera quedado ciego.</p>
+<p><span style="font-style:italic">Suicidio.</span></p>
+<p><span style="font-style:italic">Tú... te suicidaste...</span></p>
+<p>La visión borrosa se convirtió en noche, y en medio del baile, la radiante Inés se volvió hacia sí y le sonrió cálidamente. Pensó que era la escena que había visto no hacía mucho en Mendoza, pero cuando pasó junto a sí para abrazar a una señora, se dió cuenta de que era una escena que nunca había visto antes.</p>
+<p><span style="font-style:italic">El vestido rojo, sí, solías llevar ese vestido rojo.</span> Tragándose el aliento ardiente, pensó. Ella nunca le habría sonreído cálidamente... pero era perfecto. Le sentaba bien. <span style="font-style:italic">Tú siempre estabas allí, en ese lugar...</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Mi hermana está muriendo. Escalante, mi Inés...</span></span></p>
+<p>Un pequeño tinnitus, como una aguja, se le clavó en la mente, borrando todos sus pensamientos y creando la ilusión de que todo lo que había dentro de su cabeza se estaba rompiendo.</p>
+<p>Como si toda la vitalidad se hubiera escapado del cuerpo, ni siquiera podía sentir los latidos de su corazón, pero solo la resistencia en su mente se enfurecía con fiereza. <span style="font-style:italic">Piensa, por favor... Piensa... Recuerda...</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—No me hagas dudar de tu lealtad, Cárcel.</span></span></p>
+<p>Esa... voz desagradable.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Odio la maldita mirada que tienes cuando miras a Inés.</span></span></p>
+<p>Era un recuerdo, una masa negra y distorsionada. Su núcleo era impenetrable, y todo lo que se filtraba era abrasador al tacto. Cárcel se sumergió en él con ferocidad, como si se adentrara en el fuego.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—...¿Ahora le asigna al Duque Escalante tareas tan miserables? Le ordenó que vigilara los movimientos de su esposa mientras él pasaba las noches en burdeles...</span></span></p>
+<p><span style="font-style:italic">Solo una palabra.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Por qué un hombre en la flor de la vida, nombrado oficial a los dieciocho años, no se casaría? ¿Cómo es posible que ni siquiera tuviera una mujer para una sola noche, como un accidente? Todo son rumores, así que es extraño. No es apto para ser monje ni nada por el estilo... Así que seguí pensando.</span></span></p>
+<p><span style="font-style:italic">Si tan solo pudiera conocerte, aunque solo fuera con una palabra...</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Si Valeztena no hubiera mimado tanto a su hija, habría tenido a Inés incluso antes de que tú tuvieras tu edad actual.</span></span></p>
+<p><span style="font-style:italic">Cualquier recuerdo valdría.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Sí, cuando tenía trece, catorce años. Por esa época. Debería haberla tomado como esposa desde el momento en que no sabía nada del mundo más allá de mí. Como una dulce cachorrita que solo entendía mis palabras.</span></span></p>
+<p><span style="font-style:italic">Tú.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Aquí no hay sitio para mí. Solo una habitación en la que estoy preso.</span></span></p>
+<p><span style="font-style:italic">Cualquier cosa, nada más...</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Nunca dudaría de ti, pasara lo que pasara. Mi querido primo. Pero alguien podría pensar. Quizás sea la semilla de la deslealtad brotando en tu corazón.</span></span></p>
+<p><span style="font-style:italic">Solo.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—... Una vez que se den cuenta de que codicias a la esposa de tu señor, volverán su mirada hacia Inés. Se deleitarán con tu espléndido aspecto exterior y luego evocarán deseos obscenos en los ojos de la Princesa Heredera... Por muy baja que sea la castidad de las mujeres Mendoza, ¿podría igualar alguna vez la pureza de una Princesa Heredera destinada a dar a luz a un heredero?</span></span></p>
+<p><span style="font-style:italic">Solo tú...</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Como tú y todo el mundo saben, solo tengo a mi amada esposa, pero ¿y si para mi esposa yo no fuera el único hombre?</span></span></p>
+<p><span style="font-style:italic">No dejes que eso se cuele en mis recuerdos...</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿De verdad deseas avergonzar a la esposa de tu señor? ¿Arruinar la reputación de una mujer? Si Inés tuviera que enfrentarse a los reproches de su marido, yo, por profanar su cuerpo...</span></span></p>
+<p><span style="font-style:italic">Nunca más...</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Ah, ¿preferirías verla caer tan bajo solo para poseerla?</span></span></p>
+<p>Los recuerdos sin orden discernible eran una maldición.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—El matrimonio es desagradable incluso sin un título. Rechazas a todas aquellas mujeres que, cada vez que regresas a Mendoza, esperan aunque sea un solo abrazo nocturno. Rechazas incluso a las encantadoras cortesanas que yo mismo envié a tu alcoba... No puedo entenderlo. Incluso envié a una que se parecía mucho a mi Inés. Ese pálido regalo con un espeso y seductor cabello negro y ojos como un par de aceitunas incrustadas.</span></span></p>
+<p>Se rió con un sonido oscuro y ondulante.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Rechazar incluso a una que se parece a Inés lo hace aún más desconcertante. Nacido como hombre, no hay razón para ello... ¿Acaso no eres un hombre? ¿O eres algún perro que solo se excita con la esposa de su amo?</span></span></p>
+<p>Él se rió.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Eres mi espada y mi carne. Cárcel. Preferiría matar a mi querida Inés antes que matarte a ti. Con mi propia espada.</span></span></p>
+<p>Se rió.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Tienes razón. ¿Cómo no iba a saber que Inés me ama? ¿Cómo podría dudar de esa noble actitud, dedicada solo a mí? Cuánto amo mi mujer.</span></span></p>
+<p>Se rió.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Pero a veces, el simple hecho de tocar los labios de otra persona contamina el cuerpo. El simple hecho de cruzar la mirada con alguien lo desgasta. Si Inés me ama o no, si defiende la virtud o no, no importa. Sé que esas mujeres que se aferraban a ti, fingiendo compartir tu lecho, eran todas falsas desde el principio... Si solo deseas a mi esposa, eso es únicamente culpa de mi traicionera esposa. Así que no hace falta que lo niegues. Tú eres la noble espada de Escalante.</span></span></p>
+<p><span style="font-style:italic">Me atrevo a decir que Inés se reía mientras afirmaba que la amaba.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Aún eres incapaz de ser un hombre a menos que sea Inés? Tú, que no recuerdas nada. Tú, que ni siquiera recuerdas a Inés. Tú, que ni siquiera reconoces a tu propia esposa...</span></span></p>
+<p><span style="font-style:italic">Aun así, me repugnaba.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—No sabía nada. Me di cuenta demasiado tarde. Incluso después de pelearme con la Emperatriz, pensaba que ella era feliz con Óscar en sus aposentos. Pensaba que sonreía porque era feliz con su marido. Ese bastardo trataba a mi única hermana como a una vaca... Sin embargo, creía que solo ese bastardo podía hacer feliz a Inés. Siempre le decía que fuera feliz.</span></span></p>
+<p>Bajó la cabeza.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Le dije que matara ese mal genio suyo, que fuera amable con su buen marido, que la aprecia y la ama, que fuera gentil a veces, aunque solo fuera fingiendo...</span></span></p>
+<p><span style="font-style:italic">Sabía que habías dejado de ser feliz mucho antes de que tu hermano viniera a llorarme.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Yo, a mi propia hermana, con mi propia boca... le dije que fuera feliz en ese infierno. Escalante.</span></span></p>
+<p><span style="font-style:italic">Porque a veces veía una infelicidad inequívoca en tus ojos. Mientras contemplabas el abrupto mundo desde el palacio real, yo te observaba.</span></p>
+<p><span style="font-style:italic">Aun así, pensaba que eras preciosa. Al menos para tu marido. Que para él, tú eras...</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Lo que más amo en este mundo, mi Inés... Cárcel, no importa qué mujer conozcas cuando alcances la mayoría de edad, ninguna será más encantadora que mi prometida.</span></span></p>
+<p><span style="font-style:italic">Porque vi lo preciosa que eras, desde aquellos días tan tempranos.</span></p>
+<p><span style="font-style:italic">Porque la joven que eras siempre parecía feliz a su lado. Conozco esos ojos jóvenes que parpadeaban con emoción cuando lo mirabas. Incluso la adulta que eras parecía feliz. Aunque solo fuera por unos años. Aunque poco a poco dejaste de amar a tu marido. Aunque no fueras verdaderamente feliz.</span></p>
+<p><span style="font-style:italic">Al final, fui yo quien lo llevó a su perdición con sus sospechas desde el principio. Soy yo quien está siendo cortado.</span></p>
+<p><span style="font-style:italic">Al final, tú no puedes ser cortada. Si somos el mismo árbol, Óscar naturalmente me cortaría por tu bien. Y me cortaría incluso si no fuera por ti.</span></p>
+<p><span style="font-style:italic">Tú no me conoces y siempre serás su esposa más noble. Solo te menciona para alejarme aún más. Afila tu nombre como una navaja para apuñalarme, para medir mi reacción, solo necesita otra excusa para dudar un poco más de mí.</span></p>
+<p><span style="font-style:italic">Llegar a tal conclusión, preguntar si importa que su mujer se arruine por culpa de ese miserable. Como cada salto que da en sus divagaciones sobre la vida.</span></p>
+<p><span style="font-style:italic">Sin embargo, cuando aparecías, una luz brillante brillaba en esos ojos que me odiaban. Como si fueras lo único en el mundo, como si amarte tanto fuera insoportable. Te trataba como si incluso las piedras bajo tus pies fueran preciosas, como si no pudiera soportarlas. Cuando veías esos ojos, tú también sonreías radiante. Incluso cuando dejaste de devolverle la sonrisa, esos ojos siguieron siendo los mismos. Al menos eso, seguro que era real.</span></p>
+<p><span style="font-style:italic">Óscar, que decía quererte tanto, seguro que no te habría hecho daño...</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Mi tonto pero noble primo. ¿De verdad creías que podía amar a tu mujer, la misma mujer que dio a luz a ese bastardo?</span></span></p>
+<p>Cárcel no pudo resistir el impulso y se golpeó con fuerza la cabeza contra el suelo de piedra, hiriéndose. Emiliano, sorprendido, extendió la mano con urgencia, pero él fue más rápido, se impulsó y se puso en pie tambaleándose.</p>
+<p>Su mano, incapaz de encontrar la puerta, tanteó la pared.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Me duele que aún no puedas recordar. Me duele que Inés no pueda recordarte. Me duele que no puedan recordarse el uno al otro. Ojalá hubieras tomado una decisión más sensata, como yo...</span></span></p>
+<p>—Señor Cárcel, señor Cárcel. Un momento... Tiene sangre en la cabeza.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Qué divertido debió de ser.</span></span></p>
+<p>—¡Señor Cárcel!</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Entonces habrías sabido lo mucho más preciosa que era Inés para ti en aquel entonces. Inés habría visto cada miserable detalle de su buen y viejo marido. Este simple dolor ni siquiera se sentiría como tal, sino como si te aplastaran las entrañas y te estrangularan la garganta, completamente destrozado mientras veías a tu amada y decrépita esposa.</span></span></p>
+<p>—Recapacite por favor.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Rascándome la garganta noche tras noche, imaginando a tu Inés abrazándome.</span></span></p>
+<p>—Hay mucha sangre.</p>
+<p>—No pasa nada. No pasa nada, así que...</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Ver a tu Inés concebir mi semilla, dar a luz a mi hijo y convertirse en la madre de ese niño, sintiendo una pérdida tan profunda que parecía la muerte.</span></span></p>
+<p>—¡Apenas puede mantenerse en pie!</p>
+<p>—La puerta.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Quizás te entristecería ver a tu Inés, como dijo mi madre, con un cuerpo incapaz de tener hijos, acoger a mi hijo bastardo o al suyo y vivir una vida de humillación.</span></span></p>
+<p>—... Maldita sea, la puerta…</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Si ahora estuviera viviendo una humillación aún mayor, ¿qué habrías hecho tú?</span></span></p>
+<p>—Abre la puerta.</p>
+<p>—Por favor, siéntese un momento. Voy a buscar a un sacerdote para que lo atienda...</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Qué descaro, querer matarme cuando no recuerdas nada. ¿Intentando cumplir el deseo de Inés?</span></span></p>
+<p><span style="font-style:italic">A lo largo de esa miserable vida, pensé tontamente que no era amor. La vi desde que era una niña pequeña de cuatro años hasta que se convirtió en una mujer adulta. Una vez fue mi compañera de juegos. Incluso entonces, intuyendo algo, me distancié. Simplemente se quedó como una vieja costumbre. Pensé que no debía molestar a aquella niña de entonces.</span></p>
+<p><span style="font-style:italic">Porque una vez fuiste muy pequeña.</span></p>
+<p><span style="font-style:italic">Cuanto más se acercaban los límites de Óscar, más me alejaba de ese lugar, y cuanto más me alejaba, más irónicamente recordaba ese nombre. Cada vez que Óscar se agitaba por los celos, pensaba en ella.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Sabe Inés que te tragas incluso las pastillas que toman las bestias, obligándote a tener una erección y a revolcarte con mujeres?</span></span></p>
+<p><span style="font-style:italic">Así que se sentía como poseída por un fantasma.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Tu Inés se imagina siquiera lo obscenamente que la amas?</span></span></p>
+<p><span style="font-style:italic">En medio del interrogatorio psicótico de Óscar, incluso había considerado que tal vez todo este asunto era amor.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Antes eras tan ingenuo que pensabas que si tan solo tocabas la yema del dedo de otra mujer, tendrías que cortártelo. Qué ridículo te veías, lloriqueando por una simple mujer.</span></span></p>
+<p><span style="font-style:italic">Que te quería. Que eso era amor.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Ahora, por una mujer a la que apenas ves desde lejos, harías lo que tu antiguo yo más detestaba... Tonto, sigues queriendo profundamente a Inés Valeztena.</span></span></p>
+<p><span style="font-style:italic">Y, sin embargo, a este cabrón no lo he matado.</span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—El cuerpo de la mujer por la que aún suspiras tan desesperadamente ahora me vale menos que una noche en un burdel. Cárcel Escalante.</span></span></p>
+<p>El momento en que se dio cuenta por primera vez del amor fue devastador. Ese día, olvidó toda la lealtad a su patria que su abuelo le había inculcado. Olvidó todo lo que Calderón le había confiado a su nieto en su lecho de muerte.</p>
+<p>Ese olvido de la lealtad se filtró con fuerza en sus confusos recuerdos.</p>
+<p>Cárcel se apoyó contra la pared como si estuviera a punto de desplomarse, jadeando durante un largo rato, y luego empujó con manos temblorosas la puerta por la que Emiliano acababa de salir. Sus pasos se tambalearon mientras se apresuraba a salir al pasillo oscuro y sin luz, recuperando poco a poco la compostura.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Incluso de niño, cada vez que Inés se acercaba a ti, no podías apartar la mirada. En los cotos de caza de Pérez, en la corte...</span></span></p>
+<p><span style="font-style:italic">Tú, por mi culpa...</span> Se rascó la garganta con un gesto impaciente.</p>
+<p><span style="font-style:italic">Si al final se había arruinado por mi culpa. </span>No podía soportarlo. Su mano temblorosa apretó el tallo por donde fluía el aliento, como para arrancarlo, infligiéndose daño a sí mismo. Cárcel caminaba como si lo expulsaran. Sus pies se forzaban contra el suelo, presionando con pura fuerza.</p>
+<p>Finalmente abrió de un golpe la pequeña puerta que daba al salón principal.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—He domesticado a tu Inés como a una puta, Cárcel.</span></span></p>
+<p>Sus siniestros ojos escudriñaron las figuras de los ocho apóstoles. Las lámparas encendidas a ambos lados de las estatuas iluminaban sus rostros. Cárcel miró fijamente la estatua que Emiliano había contemplado una vez con extrañeza, y luego cruzó el salón a zancadas hacia el altar.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Si te meto a la cama en mi lugar, te la chupará sin siquiera reconocer a su propio marido. Esa boca suya limpia cualquier rastro dejado por un prostituto.</span></span></p>
+<p>Luego cogió la reliquia sagrada de protección, que yacía abandonada sobre el enorme altar.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Ah... Quizás al fin haya reconocido a su marido después de todo.</span></span></p>
+<p>—¡Señor Cárcel!</p>
+<p>Cárcel volvió a cruzar tranquilamente el salón, con la pesada reliquia de hierro fundido en una mano. Emiliano, preso de una premonición ominosa, empezó a correr, pero Cárcel fue más rápido y se colocó debajo de la fría estatua de Anastasio.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Entonces, con mucho gusto abrirá las piernas para ti también.</span></span></p>
+<p>Golpeó con fuerza el tobillo del apóstol con la reliquia, en el punto más delgado de la estatua. Un crujido resonó al instante. Emiliano, paralizado a unos pasos de distancia, observó la escena palidecer de horror.</p>
+<p>Cárcel Escalante estaba destruyendo deliberadamente la imagen sagrada. Y era una imagen sagrada que protegía una capilla en restauración.</p>
+<p>Eso era cometer intencionadamente un pecado considerado por la iglesia como un crimen mayor que el asesinato.</p>
+<div class="separador">━━━━━━ ◦ ❖ ◦ ━━━━━━</div>
+<p>—Este… Este es un pecado totalmente imperdonable, señor Cárcel.</p>
+<p>Durante mucho tiempo, el sonido del hierro golpeando el mármol resonó inquietantemente por todo el gran salón. Si hubiera sido otra persona, no habría sido razonable, por muy incómodo que hubiera sido. Pero con ese cuerpo, la historia era diferente.</p>
+<p>—Por el bien de la señorita Inés, al menos…</p>
+<p>—Lo hago por ella.</p>
+<p>Apenas parecía obra de un solo hombre. El sonido de uno de los tobillos del apóstol abriéndose y, finalmente, el sonido del costado rompiéndose por completo, no era realista en absoluto. Y Cárcel, sin parecer en absoluto alguien capaz de cometer tal locura, evaluó el alcance de los daños causados a la estatua con una mirada totalmente fría y tranquila.</p>
+<p>—…Solo un loco…</p>
+<p>—Tranquilo. Diré que no enloqueciste y que nunca estuviste de acuerdo con esto.</p>
+<p>Cárcel respondió con frialdad y luego dio una fuerte patada en la parte superior de la estatua. El cuerpo se deslizó hacia adelante y hacia atrás varias veces por encima del tobillo antes de caer lentamente hacia la izquierda.</p>
+<p>Mientras tanto, Emiliano fue arrastrado con asombro por la mano de Cárcel, que rápidamente le tiró del brazo hacia atrás.</p>
+<p>—…Señor Cárcel, ¿qué ha hecho…?</p>
+<p><span style="font-style:italic">¡Crash! </span>La estatua se derrumbó en el suelo con un fuerte estruendo. Los escombros se extendieron hasta donde originalmente estaba Emiliano. Miró con asombro los fragmentos de mármol que había unos pasos más adelante, luego se frotó la frente con nerviosismo y dijo:</p>
+<p>—…¿Qué rayos ha hecho?</p>
+<p>—Por más que lo intento, no consigo recordar cómo murió Inés en Mendoza.</p>
+<p>—…</p>
+<p>—Ni siquiera puedo recordar lo que pasó después de que murieras en Sevilla. </p>
+<p>—…</p>
+<p>—Así que…</p>
+<p>Cárcel respondió con calma. Parecía completamente ajeno a la sangre que manaba profusamente de su cabeza destrozada, igual que cuando su cara estaba mojada por las lágrimas.</p>
+<p>Habló Emiliano con un profundo suspiro.</p>
+<p>—Señor Cárcel. Solo se puede buscar la respuesta de Dios a través de la oración.</p>
+<p>—Si es por la puta oración, la hice todas las mañanas tan pronto como abría los ojos. Fuí jodidamente fiel.</p>
+<p>—…</p>
+<p>—Y la respuesta que recibí fue tu maldito collar que apareció de la nada y mi futuro  como traidor.</p>
+<p>Una serie de palabras vulgares que pensó que nunca se atreverían a pronunciar en este lugar sagrado dejaron a Emiliano nuevamente sin palabras.</p>
+<p>Cárcel incluso pateó el hombro de Anastasio como un salvaje patea un cadáver. Emiliano entró en pánico y lo agarró.</p>
+<p>—¡Por favor! No más por favor... ¡No hay mayor pecado que este...!</p>
+<p>—Es absurdo que creas poder detenerme con tu fuerza. Suéltame.</p>
+<p>—No conozco el alcance total del poder de la familia Escalante, pero sé que nadie puede escapar del castigo de la iconoclasia.</p>
+<p>—Este tipo de cosas se pueden reconstruir con dinero. Los delincuentes y las excusas son cosas que nunca faltan.</p>
+<p>—¿Qué clase de excusa puede justificar la destrucción de un ícono sagrado? Y no hablo sólo del castigo por parte de la iglesia. Dios…</p>
+<p> —Es por eso que acepté con humildad el castigo por adelantado.</p>
+<p>Miró el ícono y señaló con falsedad su rostro empapado de sangre.</p>
+<p>—¿Dice que aceptó el castigo de antemano? Eso no tiene sentido. Aunque descargara su ira sobre el severo apóstol de esta manera...</p>
+<p>—No se trata de desahogar mi ira, sólo estoy esperando.</p>
+<p>Aunque no sabía qué estaba esperando, esta vez, le pisó la cara y lo miró con una mirada asesina, se sintió como si buscara el lugar adecuado donde romperle el cuello.</p>
+<p>Emiliano bloqueó completamente el camino.</p>
+<p>—En primer lugar, haga que lo traten… Por favor, ocúpese primero del tratamiento. No sé cuándo lo atrapen, así que por favor... antes de que lo hagan… Ahora es la hora de la cena, así que todos están en el comedor del otro lado, lo que es un alivio. Si hubieran paladines patrullando cerca...</p>
+<p>—Aunque ellos no lo hayan visto, Dios debe haberlo visto.</p>
+<p>—…</p>
+<p>—Ya que él lo provocó.</p>
+<p>Cárcel caminó hasta el lugar donde había colocado la reliquia, la tomó en su palma como una pelota de cuero liviana y la rebotó. El rostro de Emiliano se cansó en un instante. Si destruía también las otras estatuas…</p>
+<p>Sin embargo, no regresó a la estatua caída ni fue a otra parte, sino que miró la estatua en la que solo quedaba el tobillo de Anastasio.</p>
+<p>—…Anistemi.</p>
+<p>Pronunciando lentamente la lengua antigua grabada a los pies del apóstol.</p>
+<p>Emiliano se acercó cautelosamente y juntos miraron la carta.</p>
+<p><span class="texto-gris"><span style="font-style:italic">「ανιστήμι」</span></span></p>
+<p>—…Siempre me lo preguntaba cuando la veía, conque así se pronuncia. ¿Qué significa?</p>
+<p>—“Se levantará de nuevo.” Restauración.</p>
+<p>—Supongo que escribió la misión del apóstol… ¿Cómo lo sabe, si ni siquiera es sacerdote?</p>
+<p>—Estaba mirándolo porque era extraño que lo supiera.</p>
+<p>—…</p>
+<p>—Como dijiste, ni siquiera soy sacerdote. </p>
+<p>Inesperadamente golpeó el tobillo con el objeto sagrado. Oro grabado sobre el texto sagrado. El rostro de Emiliano se contrajo.</p>
+<p>—¿Qué rayos…?</p>
+<p><span style="font-style:italic">—</span>“El día en que el ícono del templo sea destruido, los apóstoles de la guerra descenderán sobre la tierra.”</p>
+<p>—…</p>
+<p>—Sigo siendo fiel a mis creencias, Emiliano.</p>
+<p>—… ¿Acaso está vinculando la profecía sobre el fin de los tiempos con su destrucción ilegal del ícono sagrado?</p>
+<p>—Tengo que ver al apóstol.</p>
+<p>—Eso solo es posible si se muere de forma prematura…</p>
+<p>—No puedo esperar hasta morir.</p>
+<p>—…Entonces esto solo significa que ha cometido un gran pecado imperdonable.</p>
+<p>—Quería destruirlo de todas formas, así que no importa.</p>
+<p>—…</p>
+<p>—Si estuviera vivo, querría matarlo. Al apóstol.</p>
+<p>—…</p>
+<p>—Si todavía respirara, querría retorcerle el cuello.</p>
+<p>Cárcel se echó hacia atrás el pelo empapado de sangre y miró la estatua sin rostro.</p>
+<p>—Incluso si no pudiera arrancarle ni un solo cabello de su cabeza, está bien, hay algo que quiero preguntarle.</p>
+<p>Sin la más mínima inmutación. Como alguien a quien le hubieran drenado toda la sangre a la vez. </p>
+<p>Como si la sangre fuera ira, desesperación o repulsión.</p>
+<p>Cárcel estaba observando la estatua destruida en silencio. Por un tiempo permaneció como una estatua de piedra. Sin ninguna vitalidad, simplemente enderezó su ancha espalda.</p>
+<p>La quietud momentánea pareció una eternidad. Finalmente dejó escapar una fina sonrisa de sus labios entreabiertos y alzó sus ardientes ojos azules bajo el quieto e imparable flujo de sangre. Emiliano sabía lo que era, habiendo sido conducido hasta el final de su vida por hombres con espadas y pistolas.</p>
+<p>Intención asesina. Quizás aún más, un sentimiento tan profundo como un coágulo de sangre, que roza el fondo.</p>
+<p>—Que yo recuerde, siempre he estado en la Marina, así que he sido un asesino en todas mis vidas.</p>
+<p>Y una voz tranquila que no transmitía ni la más mínima pizca de emociones.</p>
+<p>—…En la guerra santa que se desarrolla con la bendición de Dios, no hay asesinos privados. También aplica a usted.</p>
+<p>—Si lo que extinguí fue el aliento de alguien, si lo que exploté a balazos fue sangre y carne, si lo que murió fue una persona viva.</p>
+<p>—…</p>
+<p>—Incluso si Dios mismo, y no el obispo de Calstera, fuera quién bendijera mi cabeza antes de salir al campo, seguiría siendo un asesino.</p>
+<p>Incluso mientras miraba a Anastasio como si fuera a matarlo, la voz de su confesión era tan tranquila como el mar sin viento.</p>
+<p>—Por eso no lo entiendo. Esa mujer…</p>
+<p>—…</p>
+<p>—Esa frágil mujer que nunca ha lastimado a nadie con sus propias manos… ¿Por qué debería ser castigada cuando yo no lo soy?</p>
+<p>Emiliano siguió en silencio su mirada y se quedó mirando el fragmento del apóstol.</p>
+<p>—Yo, que he matado a tanta gente.</p>
+<p>—…</p>
+<p>—Inés nunca le hizo daño a nadie. ¿Por qué habría de castigar a Inés y no a mí? ¿Por qué preferiría matar a alguien así en lugar de a un asesino como yo…?</p>
+<p>—…</p>
+<p>—Hizo que esa mujer decidiera matarse…</p>
+<p>De repente, la voz se distorsionó. La dura cara se derrumbó en un instante.</p>
+<p>Con solo mencionar su suicidio.</p>
+<p>Cárcel sonrió, dejando que las lágrimas cayeran inexpresivamente por las esquinas de sus ojos que perdieron el foco.</p>
+<p>—¿Por qué Dios castiga a esa pobre mujer?</p>
+<p>—…</p>
+<p>—Déjame preguntarte algo. Como dijiste, ahora que he cometido un crimen peor que el asesinato…</p>
+<p>—…</p>
+<p>—¿Por qué no puedo compartir también el castigo de Inés?</p>
+<p>Lloró, agarrándose nerviosamente el cuello, que tenía huellas de manos rojas como si alguien lo hubiera estrangulado.</p>
+<p>—¿Por qué no puedo recordarlo todo? ¿No sería perfecto? Debí haberla salvado. En aquel entonces, debí haberla salvado…</p>
+<p>—…</p>
+<p>—Soy yo quien debería haber tenido ese maldito castigo. De principio a fin.</p>
+<p>Como si quisiera retorcerse el cuello.</p>
+<p>—Por mi culpa, ese bastardo dijo que fue por mi culpa.</p>
+<p>—…</p>
+<p>—Dijo que arruinó a Inés por mi culpa. Sólo para mostrarme cómo se veía…</p>
+<p>—…</p>
+<p>—Me daba pena siquiera mirarla. No podía hacerlo. A veces tenía miedo de que mis ojos la desgastaran. Tenía miedo de que desapareciera como la sal derretida... Una mujer a la que ni siquiera me atrevía a mirar, una mujer demasiado preciosa, porque tenía miedo de saliera lastimada, una mujer a la que ni siquiera pude besar el dorso de su mano ni una sola vez…</p>
+<p>—…</p>
+<p>—Dijo que la trataba peor que a un perro sólo por mí.</p>
+<p>Su visión daba vueltas. Había derribado la estatua tal como predecía la maldita profecía, pero el apóstol no había respondido.</p>
+<p>Estalló en carcajadas. Se rascó el cuello con tanta fuerza, como si se estuviera rasgando la piel, que brotó sangre. Su cabeza estaba a punto de desplomarse.</p>
+<p>Emiliano, que lo observaba en silencio, con mucho cuidado lo bajó y lo sentó en el suelo. Luego, cuando recostó su espalda contra la pared, Cárcel no pudo sostener su cabeza, que ya había perdido mucha sangre, jadeaba en busca de aire.</p>
+<p>Estaba claro que había perdido el sentido del equilibrio hacía mucho tiempo. Emiliano se arrancó el dobladillo de la camisa y la presionó contra la herida. Lloró y rió como si se hubiera vuelto loco.</p>
+<p>—…Ojalá también hubiera muerto como tú. Si tan solo hubiera rogado como tú y hubiera recordado todo desde el principio.</p>
+<p>—…</p>
+<p>—No me habría acercado a Inés.</p>
+<p>—…</p>
+<p>—Hubiera preferido morir antes que presentarme aunque sea una vez ante Inés.</p>
+<p><span style="font-style:italic">Sí, mata al Príncipe Heredero…</span></p>
+<p>Incluso en medio de su locura, la voz que hablaba de traición era la más clara. Emiliano miró sus heridas con miedo, pero no tanto como cuando presenció la horrible destrucción del ícono por parte de Cárcel. Se limitó a contener la respiración, como si hubiera oído una palabra vagamente adivinada, pero como si no fuera muy agradable.</p>
+<p>—En su juventud, cuando ese chico de Pérez aún tenía tantos buenos días por delante... Si tan solo lo hubiera eliminado de la vida de Inés en aquel entonces.</p>
+<p>—…</p>
+<p>—Y si también hubiera eliminado de la vida de Inés al traidor que lo mató.</p>
+<p>—…</p>
+<p>—Entonces, al menos, cuando ella regresara, habría una vida pacífica donde no hubiera pasado nada. Sin mí, sin Óscar.</p>
+<p>—…No hay forma de que ella quisiera eso de usted…</p>
+<p>—Entonces Inés podría haberte conocido y haber vivido feliz para siempre en Mallorca.</p>
+<p>—…</p>
+<p>—Si tan solo hubiera tenido más suerte y hubiera desaparecido de mi vida anterior.</p>
+<p><span style="font-style:italic">Si solo…</span> Cárcel pensó en algunos buenos hombres entre los demás nobles con los que podría haberse casado. Si eso hubiera sido posible, Inés no habría conocido a Óscar. No habría conocido el dolor, el precipicio de quitarse la vida.</p>
+<p>Bueno. Al lado de un hombre razonablemente bueno que la respetara, aunque no viviera la pasión ardiente que sentía por Emiliano...</p>
+<p><span style="font-style:italic">…Quizás lo habría amado. ¿Qué tiene eso que ver conmigo? Fuera lo que fuera, era bueno que ella estuviera en un entorno feliz, en un hogar ajeno a la ansiedad. Mientras pudiera escapar de esa horrible jaula, no importaba a quién amara...</span></p>
+<p>—…</p>
+<p><span style="font-style:italic">La verdad era que no podía convencerme de que no importaba. A decir verdad, no podía soportar imaginarla amando a otro hombre. Y, sin embargo, realmente no me importaba.</span></p>
+<p><span style="font-style:italic">Siempre y cuando todo lo que viniera después de que tú escaparas de esta horrible pesadilla.</span></p>
+<p>—Después de todo, ¿esto lo traerá de vuelta de la tumba? Nuestro Dios no lo hará.</p>
+<p>—... Puede que sea su destino, pero por favor no arriesgue su preciosa vida por algo desconocido.</p>
+<p>—¿Qué deseo tan tonto le pedí a Anastasio para haber acabado aquí?</p>
+<p>—Seguramente no quería estar indefenso como yo. Nunca.</p>
+<p>— “Nunca”...</p>
+<p>Cárcel abrió y cerró lentamente los ojos.</p>
+<p>—Incluso para ti, nunca morí realmente, ¿verdad?</p>
+<p>Emiliano dudó antes de asentir finalmente.</p>
+<p>—Sí. No tenía idea de que la señorita Inés fuera su esposa. Lo que pensé fue… Sólo cuando vi al apóstol frente a mi que me di cuenta de que era la desgracia de otra vida. A juzgar por lo que dijo antes, probablemente señor Cárcel debe de haber…</p>
+<p>—Debo de haber muerto y renacido varias veces.</p>
+<p>Continuó lo que Emiliano no pudo soportar decir. Emiliano apretó la hemorragia de Cárcel, pero en cambio se sentó a su lado lentamente, como si hubiera perdido las energías.</p>
+<p>—... Sí. Cuando me viste, y en ese tiempo del que no sé nada.</p>
+<p>—Preferiría haber sido castigado por cualquier cosa.</p>
+<p>—…</p>
+<p>—Incluso se me ocurre que este es el castigo. Para que, al final, todo pueda ser recordado.</p>
+<p>—Si el pecado impide el olvido, entonces la memoria es perfecta desde el principio. No viene a la mente de forma fragmentada, como el agua que mana de vez en cuando…</p>
+<p>—Entonces ¿tu memoria es perfecta?</p>
+<p>—Sí. Como todo el mundo, olvido algunas cosas y recuerdo otras con más claridad de lo necesario... Se vuelve tan irregular.</p>
+<p>—Todavía suena incompleta.</p>
+<p>—Es imperfecta porque siempre ha sido mía, y es perfecta porque es imperfecta. A veces me hace sentir como si nunca hubiera muerto en Sevilla.</p>
+<p>La mirada de Emiliano, que había estado fija en el perfil de Cárcel todo el tiempo, se dirigió hacia la estatua del apóstol caído más adelante.</p>
+<p>—No es que mis recuerdos del momento en que morí fueran borrosos. Siento que estoy viviendo una extensión de una vida que ya terminó… Cuando pienso en el momento en que morí a los veintidós años, parece que fue hace sólo veintiséis años, no otra vida que no conocía. Revertir la misma edad, no llegar a ser tan viejo como los años que han pasado, no volverse tan sabio, y la cabeza todavía permaneciendo en el mismo lugar…</p>
+<p>—…</p>
+<p>—Si mides el tiempo, de repente te ves tan lejos. Algunos recuerdos más antiguos se olvidarán poco a poco, y es posible que algún día los olvide aún más como una persona senil…</p>
+<p>—…</p>
+<p>—Aun así, al igual que usted, señor Cárcel, no hay manera de que alguna vez sepa qué pasó en los días en que ya estaba muerto y debidamente olvidado. A menos que sean igualmente misericordiosos. Siempre recordé que sólo había muerto una vez.</p>
+<p>—…¿Crees que mi locura es verdadera misericordia?</p>
+<p>Preguntó Cárcel en voz baja. Emiliano asintió con una leve sonrisa en su rostro limpio. Como si Dios debiera amarlo.</p>
+<p>—Supongo que significa que es la voluntad de Dios finalmente salvarlo. Quiere darle una oportunidad, no sólo el dolor de saberlo.</p>
+<p>—Incluso cuando un miserable como yo derriba la imagen sagrada, Él no responde.</p>
+<p>—Dicen que Dios responde con todo lo que hay en el mundo. ¿No recuperó todas las emociones del momento sólo de los recuerdos muy fragmentados que surgieron en la sala de oración? </p>
+<p>—…</p>
+<p>—En el momento en que piensa en ello, en cada momento… En sus vidas anteriores, en ese breve momento, debió haber pasado por innumerables cosas y experimentado innumerables emociones. En solo un momento recuperó todas las cosas que construyó así, con solo un recuerdo muy pequeño.</p>
+<p>—…</p>
+<p>—Como si estuviera escuchando la historia de otra persona o viendo el paisaje de otro mundo, no solo encontré recuerdos desconocidos… Lo dijo como si fuera su historia. Es como algo que tiene que superar de inmediato.</p>
+<p>—¿Qué es lo que esto cambia siquiera?</p>
+<p>—Estará preparado. Sin que tu ira disminuya ni un ápice. Nunca se deje influenciar por las tentaciones del conocimiento, el pecado y el dolor.</p>
+<p>—…</p>
+<p>—Él os salvará sin pecar. Rescatará a la señorita Inés del pantano y solo entonces se salvará a sí mismo.</p>
+<p>—Yo fui quien primero empujó a Inés a ese pantano.</p>
+<p>—No fue usted.</p>
+<p>—…</p>
+<p>—Es solo que el diablo dijo su nombre ese día. </p>
+<p>Cárcel se volvió hacia Emiliano.</p>
+<p>Incluso la luz de la lámpara en la pared eran tenues, pero la oscuridad que se proyectaba en el rostro de Emiliano era extrañamente brillante. Como el de un pobre sacerdote. Lentamente levantó la mano y suavemente tomó el trozo de tela que contenía su propio sangrado lejos de Emiliano y lo presionó con fuerza sobre la herida.</p>
+<p>Sus ojos se apartaron de Emiliano y se dirigieron al techo, donde ya no penetraba la luz.</p>
+<p>—…Tal vez tengas algunas respuestas.</p>
+<p>—¿Eh?</p>
+<p>—He oído el precio por destruir un icono.</p>
+<p>Simplemente que el diablo, su nombre.</p>
+<p><span style="font-style:italic">Curiosamente, esa sola frase me hizo pensar que podría volver a ver a Inés. El terror que me impedía siquiera imaginar su rostro, como si nunca fuera a volver a verla, había cambiado. Quizás dos veces más, incluso tres... Si reunía el valor para verte, capa tras capa, podría permanecer a tu lado un poco más.</span></p>
+<p>Como si nada hubiera pasado. Al menos durante el tiempo que fuera necesario.</p>
+<p>Y una vez que se resuelva este desastre…</p>
+<p>—Eres un maldito santo. Emiliano.</p>
+<p>—…¿Va a blasfemar de nuevo? ¿Cómo puede hacerme esto…?</p>
+<p>—¿Cómo pudo Inés amar a alguien tan bueno como tú? Con ese temperamento.</p>
+<p>—…Siempre fui muy maldecido. Es frustrante que sea tan bastardo y tan ridículamente lento y malo en todo lo que hago.</p>
+<p>—Aún así, te amaba. A ti.</p>
+<p>—…</p>
+<p>—Ella renunció a todo su mundo por ti.</p>
+<p><span style="font-style:italic">Quizás todavía te ame.</span> Se limpió la vista ensangrentada con la manga y se rió. Ya no estaba triste. </p>
+<p><span style="font-style:italic">Ojalá te hubiera dicho ese día que eras un hombre digno de su amor. Te hubiera dicho que se veían bien juntos como en una pintura, que el bebé era muy lindo y se parecía a ti, y que después de que salieran sanos y salvos de ese lugar, por favor fueran felices sin preocuparse más… </span></p>
+<p><span style="font-style:italic">…Que se olvidaran por completo de Mendoza.</span></p>
+<p><span style="font-style:italic">Ojalá te hubiera dicho eso en Sevilla.</span></p>
+<p>—Nunca fui digno de ella, para empezar.</p>
+<p>—Sí. Nunca fuiste digno de Inés.</p>
+<p>—Y sabiendo eso…</p>
+<p>—Pero puedes tener lo que quieres ahora, a Inés.</p>
+<p>—…</p>
+<p>—Me divorciaré de Inés. Emiliano.</p>
+<p> Como si Cárcel hubiera roto un segundo icono, Emiliano lo miró con todo el horror del mundo. Sin embargo, aparte de que la mitad de su rostro estaba manchado de sangre, Cárcel estaba completamente limpio.</p>
+<p>—El dinero que recibirás de mí por esta petición es un precio que incluso aquellos que son reconocidos como genios en todo Ortega nunca han recibido en su vida. No puedo soportar entregarle tu cuadro al Príncipe Heredero, así que cualquier cosa que pintes, se lo entregaré como regalo de bodas a mi hermano Miguel.</p>
+<p>—…</p>
+<p>—Si usas este dinero para vender tus cuadros y prosperar, vivirás más como un noble por el resto de tu vida, pero si quieres vivir con Inés, no puedes hacerlo en Ortega.</p>
+<p>—… ¿De qué tontería está hablando ahora?</p>
+<p>—Pero... Después de que Óscar muera, puedes hacer cualquier cosa. Incluso en esta tierra, no tendrás nada de qué preocuparte.</p>
+<p>—…</p>
+<p>—Aun así, sería una vida muy agotadora y difícil vivir contigo, que no tiene nada más que dinero bajo el nombre original de Inés, así que sería preferible comprar el estatus de un gran noble decadente en Feral desde el principio. Sería más conveniente que ya no fueran de Ortega.</p>
+<p>—…</p>
+<p>—Los pequeños castillos antiguos de Valokiya son ideales para los recién casados. A Inés inesperadamente le gustan las casas pequeñas. No hay duda de que ustedes, que eran parientes lejanos de Feral, vinieron a heredar el castillo sin dueño. Ya no serás el hombre pobre y humilde que eras entonces…</p>
+<p>—Señor Cárcel.</p>
+<p>Emiliano no pudo evitarlo y lo agarró del hombro. Cárcel se rió mientras cerraba lentamente los ojos, que poco a poco se volvieron mareados e irresistibles. Simplemente cómo divertirse.</p>
+<p>—Haré todo lo que no pude hacer por ti en Sevilla.</p>
+<p>—…</p>
+<p>—Como regalo conmemorativo de su unión.</p>
+<div class="separador">━━━━━━ ◦ ❖ ◦ ━━━━━━</div>
+<p>Era una habitación grande con buena luz del día. Sus ojos ni siquiera miraron alrededor de la habitación desconocida por un segundo, y miraron directamente al techo. El familiar aroma de las hierbas flotaba arriba. Era un tipo utilizado a menudo para la hemostasia en el campo de batalla. Parecía que la sangre no se había detenido por un tiempo.</p>
+<p>Las heridas encima de su frente y a lo largo del borde de su cabeza comenzaron a doler incluso después de que alguien las hubiera limpiado. Pero no se las consideró muy importantes. Cárcel se quedó mirando el techo durante un rato y luego, debido a su costumbre de no poder acostarse durante mucho tiempo, se levantó.</p>
+<p>—Oh, ¿está despierto?</p>
+<p>Un sacerdote que estaba sentado a una mesa alejada y escribiendo algo, tardíamente lo miró y le habló.</p>
+<p>—…¿Dónde estoy?</p>
+<p>—Departamento de Doctrina. Esta sala se utiliza para recibir a invitados de honor.</p>
+<p>Sólo entonces la mirada de Cárcel recorrió ligeramente la habitación. Era una habitación que se podía encontrar en cualquier mansión aristocrática y no parecía demasiado elegante para sacerdotes de alto rango.</p>
+<p>—Invitado de honor… Eh…</p>
+<p>—La herida sanó bien, pero perdió mucha sangre. Es más profunda de lo que parece y tardará algún tiempo en sanar adecuadamente.</p>
+<p>—…</p>
+<p>—Tendrá que cuidarse por un tiempo.</p>
+<p><span style="font-style:italic">No sabe que soy un pecador.</span> Cárcel escuchó las palabras del sacerdote, levantó las rodillas y descansó su cabeza fría por un momento.</p>
+<p>Mientras tanto, el sacerdote estaba ocupado caminando por la habitación. Miró hacia la puerta cerrada y se levantó de la cama. No estaba claro quién le había quitado la camisa ensangrentada y le había limpiado la cara y el cuerpo.</p>
+<p>Pero Cárcel fue al cajón del agua y volvió a lavarse la cara y el cuello, se lavó los brazos y luego mojó un paño en agua fría y se secó de nuevo. Era una fuerza cercana a la obsesión. Junto a él estaba su equipaje, que normalmente habría quedado en el establo con el caballo. Se cambió toda la ropa y se miró en el espejo.</p>
+<p>Un vendaje envolvía su rubio y desgreñado cabello. Cárcel se tocó el cabello una vez y confirmó que estaba ligeramente manchado fuera del vendaje. Era un color extraño de jugo de hierba azul oscuro y sangre mezclados.</p>
+<p>Lo miró con curiosidad, luego se soltó el pelo y se lo arregló. Muy elegante para un hombre con vendas.</p>
+<p>Su rostro serio todavía estaba pálido. Sus miradas se encontraron, estaban tranquilos pero exhaustos. Como el lugar por donde pasó un tifón.</p>
+<p>Durante todo el viaje a Bilbao, sólo una noche estuvo correctamente en la cama. ¿Qué era dormir bien? Cárcel se detenía en la posada todas las noches para darle un descanso a su cansado caballo, pero después de lavarse, salía y se sentaba durante horas frente al establo, esperando a que amaneciera.</p>
+<p>Así que ni siquiera podía parecer cuerdo. Si no fuera por la pérdida del conocimiento debido a la pérdida de sangre, no habría podido conciliar el sueño durante tanto tiempo.</p>
+<p>Cárcel entonces apartó la mirada del espejo y, como era costumbre, arregló la habitación, tal como lo hizo en el barco.</p>
+<p>Entonces empacó sus cosas y las puso sobre la mesa, e iba a llamar a alguien para resolver la situación.</p>
+<p>Hasta que de repente notó el ejemplar de la Biblia del sacerdote extendido en medio de la mesa.</p>
+<p>—…He visto todo durante mi vida de vanidad: hay justo que perece en su justicia, y hay impío que alarga su vida en su perversidad. <span class="texto-gris"><span style="font-style:italic">[Eclesiastés 7:15]</span></span></p>
+<p>Era una frase muy familiar. Cárcel recordó la vez que escuchó predicar a un anciano sacerdote. ¿Fue una clase en la academia militar o fue una breve misa celebrada por un capellán militar a bordo de un barco durante la guerra?</p>
+<p>Lentamente extendió la mano y tocó la tinta seca en el suelo. Las palabras recuperaron su voz siguiendo las huellas de las yemas de los dedos.</p>
+<p>—No seas demasiado justo, ni seas sabio con exceso; ¿por qué habrás de destruirte? <span class="texto-gris"><span style="font-style:italic">[Eclesiastés 7:16]</span></span></p>
+<p>Una vieja voz en un recuerdo lejano. Una mano arrugada que acariciaba su cabeza.</p>
+<p>—No hagas mucho mal, ni seas insensato; ¿por qué habrás de morir antes de tu tiempo? <span class="texto-gris"><span style="font-style:italic">[Eclesiastés 7:17]</span></span></p>
+<p>Cárcel recordó estar arrodillado en el fondo del barco tembloroso, las olas y el viento, y la oración antes de arrojar los cuerpos de los soldados al mar. Hace apenas unos años, cuando la muerte era muy común, cuando vivían cerca de la muerte, en mares áridos, infieles, piratas y…</p>
+<p>La manga negra de la sotana abandonó su cabeza y se perdió de vista.</p>
+<p>Lentamente levantó la vista, siguiendo su mano mientras se iba.</p>
+<p>El rostro que miraba a Cárcel no era el de un capellán anciano que había estado allí años antes.</p>
+<p>Levantó la vista sin comprender al ver el ícono del apóstol que había derribado con sus propias manos, levantándose nuevamente y mirándolo.</p>
+<p>—No hay hombre que tenga potestad sobre el espíritu para retener el espíritu, ni potestad sobre el día de la muerte; y no valen armas en tal guerra, ni la impiedad librará al que la posee. <span class="texto-gris"><span style="font-style:italic">[Eclesiastés 8:8]</span></span></p>
+<p>Oh, he visto al autor antes. Hace mucho tiempo.</p>
+<p>Un rostro que no conocía el cansancio de la vida. Un hombre que ni envejece ni muere.</p>
+<p>El sol en un día nublado empujaba el barco con las olas y brillaba sobre las canas de Anastasio.</p>
+<p>Cárcel se puso de pie entre los soldados de los que no sabía nada y miró al apóstol de Dios.</p>
+<p>En el momento en que los ojos de ambos se cruzaron.</p>
+<p>—Está despierto. ¡Lord Escalante!</p>
+<p>Los ojos del apóstol desaparecieron como una mentira. Con la santidad del pasado lejano.</p>
+<p>En cambio, como si dijera, pudo ver al Arzobispo Claudio llevando un cuerpo hinchado a la habitación.</p>
+<p>Todo desapareció como un espejismo. Cortésmente bajó la cabeza, mordiéndose los dientes bajó su rostro inexpresivo.</p>
+<p>—¡Señor, no sé cómo expresar mi gratitud! Después de todo, cuando un Dios ejerce su poder, no hay diferencia entre sus siervos y los esclavos.</p>
+<p>—No tiene nada que agradecer.</p>
+<p>—Como era de esperar, dado que fue la marina la que originalmente protegió a Ortega, incluso la humildad de que hizo lo que debía haber hecho en el acto incluso después de haber sido herido así.</p>
+<p>Cárcel miró con calma al arzobispo, quien solo pronunció palabras incomprensibles, dejando atrás su tristeza por la ausencia de Anastasio.</p>
+<p>—…Pero aun así, si el Señor Escalante no hubiera estado allí, ¿cómo podría haber detenido a los cultistas armados que hábilmente se escondieron en el nuevo templo cuando no había paladines cerca?</p>
+<p>—…</p>
+<p>—El mero hecho de que permaneciera allí hasta la noche prueba que Dios había preparado un plan santo para el señor Escalante. Envió al apóstol de la guerra a trabajar en su cuerpo.</p>
+<p>—...Ah.</p>
+<p>—Todos los pintores y albañiles salieron a cenar, y aunque se hubieran quedado, todos eran civiles indefensos, entonces, ¿qué resistencia tendrían frente a esos malvados satanistas?</p>
+<p>—…</p>
+<p>—El hecho de que la Eucaristía alguna vez estuvo enterrada bajo tierra es un alto secreto dentro de la Iglesia, por lo que los Paladines no fueron colocados allí deliberadamente. Todavía queda mucho tiempo hasta que se construya el castillo, pero los ladrones de tumbas ya no pueden notarlo. A medida que pasaban los días, los paganos se polarizaron tanto que ni siquiera podía confiar en ellos por dentro.</p>
+<p>El arzobispo le pidió a Cárcel que se sentara primero con una expresión pensativa en su rostro. Cárcel se sentó y miró al joven detrás del arzobispo. Su rostro era emotivo, como si ya se hubiera encarnado como adulto.</p>
+<p>—Aunque todo todavía estaba incompleto, ¿escuchó que sintió una sensación de santidad sin precedentes en el salón principal desde el principio?</p>
+<p>—…Sí.</p>
+<p>—Queriendo de repente quedarse un poco más y rezar, señor Escalante no es un pensamiento propio, sino un pensamiento que Dios plantó.</p>
+<p>—Por supuesto que lo haré.</p>
+<p>—El testimonio de un pintor que fue testigo del escenario de la historia es hoy un testimonio sagrado en Bilbao.</p>
+<p>Tragó saliva al recordar el rostro sumamente amable y hermoso de Emiliano, como si ni siquiera supiera que era mentira.</p>
+<p><span class="texto-gris">—Esto se puede reconstruir con dinero. Los delincuentes y las excusas nunca faltan.</span></p>
+<p>Pensó que todas las culpas y excusas provenían de esa santa boca.</p>
+<p>Por supuesto, si Cárcel hubiera estado consciente en el momento adecuado, podría haber planeado un fraude como este. Sería mentira si dijera que no pensó en una manera de escapar de la realidad ni siquiera por un momento mientras destruía la estatua.</p>
+<p>Sí, justo pensó en eso. La dirección es similar, pero un poco menos grandiosa. Se culpó por no atreverse a conservar el icono de Anastasio, a pesar de sus esfuerzos, y hizo una cuantiosa donación a Bilbao para restaurarlo hasta el punto de quitar sospechas.</p>
+<p>No sabía que podría terminar con “Protegí con seguridad el ícono de los siete apóstoles restantes…”</p>
+<p>Cárcel no quería manipular descaradamente, pero tampoco quería ninguna narrativa heroica porque simplemente no quería convertirse en un criminal.</p>
+<p>—Cuando se restablezca el comercio y se complete la consagración, la historia de Lord Escalante arriesgando su vida solo para proteger las estatuas de la parroquia y los apóstoles quedará grabada en la Puerta de la Justicia.</p>
+<p>—…</p>
+<p>—Y en un futuro lejano, me gustaría canonizar a Lord Escalante como santo de Bilbao después de su muerte…</p>
+<p>—No quiero.</p>
+<p>—¿Disculpe?</p>
+<p>—No me atrevo, así que retire la oferta. No puedo ser celebrado en absoluto.</p>
+<p>—Pero…</p>
+<p>Cárcel levantó la mano y detuvo al arzobispo Claudio. Con arrogancia innata, como si tratara a alguien inferior a mí. Siempre fiel hasta que destruyó el icono, tuvo cuidado de tratar al joven sacerdote recién ordenado como si fuera un santuario, pero no sentía el más mínimo respeto por el arzobispo que tenía delante.</p>
+<p>Su rostro, enterrado en todo tipo de películas seculares, mostraba una sensación de encogimiento sin darse cuenta.</p>
+<p>Ante los siervos de Dios, se decía que los reyes y los vagabundos eran iguales, pero para los sacerdotes seculares, sólo el linaje terrenal era la autoridad. Aunque tu cuerpo es sólo un caparazón temporal en esta tierra, vendes a tus dioses para satisfacer los deseos de tu caparazón.</p>
+<p>—¿No hay un ícono que fue horriblemente destrozado porque no pudo ser protegido?</p>
+<p>—Ah... Eso también es irónico. Por supuesto, el que fue destruido fue Anastasio, el apóstol de la resurrección... Aunque claramente era el lugar de malas acciones imperdonables, cuando vi la escena, los hermanos y yo sentimos simultáneamente un destino determinado ¿No dijo Dios algo a los humanos cuando el apóstol que Dios nunca permitió caer cayó ante nuestros ojos?</p>
+<p>—…</p>
+<p>—Incluso mi Anastasio a veces se desmorona. intenta levantarte de nuevo y despierta…</p>
+<p>Como hijo de un comerciante que alcanzó esta posición con un idioma en el mundo de los sacerdotes de alto rango cuyo lugar de nacimiento era importante, era bueno para darle sentido a todo.</p>
+<p>—Entonces Dios obró tomando prestando las manos de este pagano. Yo no.</p>
+<p>Cárcel respondió con indiferencia.</p>
+<p>—¿Qué…?</p>
+<p>—Sé que se necesita una nueva historia que coincida con el antiguo templo que será reconstruido en nombre del Arzobispo. Pero no me atrevo a ser el protagonista.</p>
+<p>—No es una historia hecha de mentiras, ¿cierto?</p>
+<p>—Desde el principio no tuve intenciones nobles. Si el nombre de Escalante no es el que necesita, quíteme de la historia.</p>
+<p>Dijo que su única intención al hacer algo tan ruidoso era porque quería conspirar con Escalante.</p>
+<p>Después de alardear a su antojo, era como si reconociera abiertamente su vulgaridad. Claudio temblaba de agonía, sus delicados párpados no correspondían con su apariencia.</p>
+<p>Me preocuparía por eso, pero a los ojos de Cárcel parecía que la respuesta ya estaba dada.</p>
+<p>—Por favor llame al pintor de ayer a este lugar. Tengo algo que darle antes de irme.</p>
+<div class="separador">━━━━━━ ◦ ❖ ◦ ━━━━━━</div>
+<p>—¿Cómo se siente?</p>
+<p>—¿Cómo crees?</p>
+<p>Cárcel respondió con calma, y Emiliano levantó sus ojos del lago y escaneó su tez como diciendo “Lo sé”.</p>
+<p>—Me alegra que haya recibido tratamiento, aunque sea tarde. Estuve preocupado toda la noche…</p>
+<p>—Hablaban de lo que estaba haciendo como si fuera un pecado que nunca volvería a ocurrir en el mundo, y se jactaban de ello.</p>
+<p>—Es cierto que es un pecado que no debería volver a ocurrir.</p>
+<p>No es una acusación, es sólo un tono que dice que esa es exactamente la verdad.</p>
+<p>—Siéntate.</p>
+<p>Dijo Cárcel, señalándome con la barbilla.</p>
+<p>—Aún está pálido. ¿Ha recobrado el sentido?</p>
+<p>Emiliano preguntó con cuidado mientras se sentaba en su silla. Al verlo despierto y sentado allí con mis propios ojos, lo que probablemente quise preguntarle fue: '¿Estás un poco cuerdo ahora?'</p>
+<p>Cárcel notó que los ojos inquietos de Emiliano seguían mirándolo como un loco.</p>
+<p>Bueno, si hubiera sido gentil y tranquilo, no habría podido cometer esa locura con Inés.</p>
+<p>—Estaba a punto de regresar. Gracias a ti casi fui canonizado como santo de Bilbao.</p>
+<p>—San Cárcel… Le queda bien. ¿Cómo se negó?</p>
+<p>—Fue satanás quien destruyó el ícono y yo, un pagano, fue quien lo derrotó. ¿No sería un idiota si acepto ser recompensado por una mentira para morir en un infierno mucho mayor en el futuro?</p>
+<p>—¿No es cierto que el señor Cárcel lo derrotó? Porque se castigó a si mismo…</p>
+<p>Emiliano levantó un dedo con sumo cuidado y respeto y señaló la cabeza herida.</p>
+<p>—Podría haber hecho algo más loco, pero estaba dispuesto a contenerse y evitar más daños.</p>
+<p>—… ¿A dónde diablos estaba ayer ese tipo piadoso?</p>
+<p>—Gracias a eso cometí un crimen que nunca antes había cometido en mi vida.</p>
+<p>—Entonces porque…</p>
+<p>—Porque es el esposo de la señorita Inés.</p>
+<p>Emiliano respondió sin dudarlo. Entonces, como si no hubiera ningún problema.</p>
+<p>—…¿Recuerdas lo último que me escuchaste decir?</p>
+<p>—Ah... Fue absurdo. Pero las palabras fueron tan absurdas que inmediatamente las olvidé.</p>
+<p>El contenido fue irrespetuoso, pero la actitud y el tono siguieron siendo respetuosos. Incluso ojos claros.</p>
+<p>Cárcel apoyó la barbilla en ángulo con su rostro inexpresivo, como si no sintiera el más mínimo resentimiento hacia él.</p>
+<p>—No puedo permitir que alguien que no me agrada se siente al lado de mi esposa. Pero el hecho de que rechaces la oportunidad no significa que no nos divorciaremos.</p>
+<p>—…</p>
+<p>—Tal como Inés había esperado desde el principio, nuestro matrimonio estaba destinado a terminar tarde o temprano, y yo sólo estaba tratando de darte la oportunidad perfecta que nunca antes habías tenido.</p>
+<p>—¿Tanto lo odia la señorita Inés?</p>
+<p>—No.</p>
+<p>Él respondió de inmediato sin siquiera darse cuenta y soltó una risa superficial, tal vez riéndose de sí mismo.</p>
+<p>—Le gusto a Inés. Puede que no sea el tipo de cariño como el amor o el deseo, pero al menos es muy honorable para mí. Es la primera Inés Valeztena que de alguna manera se ha mostrado complacida conmigo.</p>
+<p>—…</p>
+<p>—Sólo que esta es mi única oportunidad, así que incluso muerto, por mí no la dejaría ir. Por mucho que Inés te extrañara, me aferraría a ella y haría como si no hubiera visto nada.</p>
+<p>—No merece morir.</p>
+<p>—Pero eso no significa que no pueda morir, ¿cierto?</p>
+<p>—…</p>
+<p>—Con que Inés haya tenido un marido que muriera prematuramente una vez es suficiente.</p>
+<p>Emiliano lo miró a los ojos en silencio.</p>
+<p>—Nunca se está demasiado preparada para nada cuando se está al lado de un hombre que podría morir repentinamente. Inés Valeztena todavía es lo suficientemente joven como para “volverse a casar”. También se encuentra en una posición en la que no está lo suficientemente atada como para no volver a intervenir en su vida. Porque ella no tiene un hijo de Escalante.</p>
+<p>—…</p>
+<p>—Preferiría que no le cayera nada bien, que se dejara arrastrar por mi muerte por un tiempo y luego volviera a las manos de su padre sin siquiera pensar en hasta dónde ha caído. Porque la he pillado por sorpresa.</p>
+<p>Cárcel continuó su discurso con tanta ligereza que no parecía que estuviera hablando de su propia muerte.</p>
+<p>—Entonces es mejor seguir el plan de Inés. No me importa si Inés se vuelve a casar con otro hombre, pero no quiero que sea el hombre que ella no quiere.</p>
+<p>—…¿Cree que la señorita Inés todavía quiera divorciarse?</p>
+<p>—No lo sé. Pero prefiero tener esperanza.</p>
+<p>—…</p>
+<p>—En realidad, espero que todo lo que dije sobre que le agradaba fuera mentira, que dijera que sólo estaba jugando conmigo, y que ya está harta y no soporta vivir conmigo. </p>
+<p>—…</p>
+<p>—Espero que Inés tenga muy mala memoria, porque sí puede olvidar todo lo que le pasó, podrá olvidarse de mí… Y si eso ya es imposible, entonces al menos deberíamos romper en buenos términos.</p>
+<p>—…</p>
+<p>—Óscar desaparecerá conmigo esta vez, sin tener nada que ver con ella.</p>
+<p>Cárcel sonrió directamente, como si nada pudiera ser mejor.</p>
+<p>—... ¿Está diciendo que eventualmente se separará de la señorita Inés?</p>
+<p>—Tomará algo de tiempo. Necesitaré algunas batallas más, necesitaré el poder militar de Calstera, y necesitaré estar completamente separado de Inés y del derecho de sucesión de Escalante. No importa lo que haga, no puedo evitar prepararme para el fracaso.</p>
+<p>—…</p>
+<p>—Lo único que quiero de ti es que hagas reír a Inés durante tanto tiempo.</p>
+<p>—Señor Cárcel.</p>
+<p>—Y no una estafa que me haga un santo de Bilbao como hoy.</p>
+<p>Lo dijo a la ligera, como si estuviera bromeando, pero Emiliano seguía mirándolo rígido.</p>
+<p>—…Si unas pocas palabras pueden evitar que el esposo de la señorita Inés sea llevado al Fuego, con gusto estoy dispuesto a usar mi don con la palabra para inventar cualquier cosa.</p>
+<p>—¿No quieres verla al menos?</p>
+<p>—…</p>
+<p>—Dijiste que le oraste al apóstol “‘recordar todo” y nunca volver a aparecer frente a Inés.</p>
+<p>—Sí.</p>
+<p>—Luego viniste a la ciudad donde estuviste por última vez con Inés y dejaste un collar que ella no podía evitar reconocer.</p>
+<p>—…</p>
+<p>—Y el año en que “moriste” también.</p>
+<p>Emiliano bajó la mirada y miró a la mesa con el rostro helado. Cárcel miró su frente en silencio y preguntó.</p>
+<p>—Incluso si le pediste a tu apóstol una gracia como castigo, recordar todo y nunca volver a aparecer frente a ella de nuevo…</p>
+<p>—…</p>
+<p>—Pues a mí me parece como si le estuvieras rogando a Inés que te encontrara. “¿Tú también recuerdas todo? Si lo recuerdas, por favor búscame... Por favor, volvamos a estar juntos.”</p>
+<p>Cárcel se rió, tirando sólo de las puntas de sus labios como si se estuviera riendo de sí mismo.</p>
+<p>—Está bien. Así me sentí. Desde que un día mi cabeza estaba tratando de recordar tu cara.</p>
+<p>—…</p>
+<p>—¿No habrías muerto si te hubieras atrevido a aparecer primero? ¿Pero no importaría mientras ella te encontrara antes?</p>
+<p>—…</p>
+<p>—Pronto dejaré Bilbao. Así que respóndeme sin rodeos.</p>
+<p>—… No la quiero ver.</p>
+<p>La tardía respuesta de Emiliano fue inesperadamente firme.</p>
+<p>—Es cierto que busqué a la señorita Inés. Pero nunca quise verla.</p>
+<p>—¿Crees que eso tiene sentido?</p>
+<p>—¿Dijo que estaba casado?</p>
+<p>De repente, Emiliano se echó a reír. Parecía que las palabras que él mismo había pronunciado eran irónicamente ridículas. Los ojos de color marrón claro, como un carruaje que pasa entre las sombras, se oscurecieron por un momento y luego brillaron extrañamente.</p>
+<p>—Señor Cárcel. La señorita Inés no me soportaría ni por un solo día.</p>
+<p>—De ninguna manera.</p>
+<p>—Y yo tampoco.</p>
+<p>—…</p>
+<p>—La señorita Inés y yo nunca nos soportaríamos.</p>
+<p>Cárcel frunció el ceño. ¿Cómo se atrevía a decir que no podría soportarla? Todo ese patrocinio que lo había traído hasta aquí. Toda la protección y amor que Inés le dió a lo largo de su vida…</p>
+<p>—Al principio... cuando volví a tener dieciocho años. Mi mundo estaba en paz. La señorita Inés ya no era la prometida del Príncipe Heredero. Yo tampoco era el asistente de un pintor que fue a Pérez a pintar un retrato de la futura Princesa Heredera. Por suerte, conocí a un amable patrocinador que no conocía y que ya estaba en Oligarquía, y sólo entonces me di cuenta de que todo estaba funcionando.</p>
+<p>—…</p>
+<p>—Me sentí aliviado. Todo salió como quería... Pero me di cuenta muy tarde de que, en realidad, era el único que vivía como “Dios manda”.</p>
+<p>—…</p>
+<p>—También tuve una breve “misericordia”. Señor Cárcel.</p>
+<p> La mano de Emiliano, que silenciosamente había reunido sobre la mesa, agarró la otra hasta hacerla palidecer.</p>
+<p>—…¿Olvidaste algo?</p>
+<p>—No, no. Era algo que nunca había experimentado y que nunca podría haber experimentado.</p>
+<p>—…</p>
+<p>—Como dijo, debe haber sido el año en que la señorita Inés volvió a cumplir veinte años. Viví mi vida constantemente tratando de no pensar en los viejos tiempos, pero por esta época comencé a pensar que se acercaba el día de mi muerte. No me atrevía a pensar en ella, pero me preguntaba si lo estaba haciendo bien. ¿Finalmente se ha casado? ¿Reirá en ocasiones?</p>
+<p>—…</p>
+<p>—Al principio pensé que me castigaban sólo por atreverme a pensar en ella.</p>
+<p>Emiliano soltó una risa devastada y por un momento enterró su rostro entre sus pálidas manos antes de retirarlas. Sólo entonces Cárcel notó que el pálido rostro de Emiliano era más blanco que las pálidas manos que lo cubrían.</p>
+<p>—…Castigo.</p>
+<p>—Pensé que estaba teniendo una loca pesadilla.</p>
+<p>No es que su rostro estuviera siempre devastado por el exceso de trabajo, sino que de repente lo invadió el miedo y el pavor.</p>
+<p>—No podría haber hecho eso. No había forma de que hubiera hecho algo como eso…</p>
+<p>—…</p>
+<p>—La señorita Inés… No podría haber matado a ese niño.</p>
+<p>Cárcel inmediatamente le lanzó una mirada dura, como si le hubiera caído un cuchillo en el cuello. Emiliano volvió a pasarse la mano por la cara. Su rostro, que apenas había recuperado la compostura, parecía peligroso como si fuera a colapsar en cualquier momento.</p>
+<p>—En ese momento, estaba dibujando a una mujer pobre cargando a un niño en la calle todos los días. No sé qué ví en los ojos de la mujer que miraba a su hijo. Juro que ni siquiera fue nostalgia.</p>
+<p>—…</p>
+<p>—En algún momento de la pintura, el rostro del niño cambió. Sólo permanece en mi memoria…</p>
+<p>—Luca.</p>
+<p>—…</p>
+<p>—Ese era el nombre de tu hijo.</p>
+<p>Cárcel susurró suavemente. Emiliano miró fijamente a Cárcel antes de finalmente reírse débilmente.</p>
+<p>—…Escuchar a alguien decir su nombre por primera vez en décadas me hace sentir como si realmente estuviera vivo. Como si realmente hubiera existido.</p>
+<p>—Si no estamos locos, deberíamos estarlo.</p>
+<p>—Entonces, ¿en qué realidad debe haber estado viviendo la señorita Inés?</p>
+<p>Se quedó sin aliento. Cárcel sintió que los hechos que había anticipado vagamente en recuerdos confusos iban cobrando forma gradualmente.</p>
+<p>Si Inés lo recuerda todo claramente “incluso el ahora”. Entonces…</p>
+<p>—¿Te he dicho que hasta después de su muerte no me di cuenta de que ya vivía castigado, que incluso yo la había abandonado?</p>
+<p>—…</p>
+<p>—Aun así, creía vagamente que ahora que me había ido, ese niño lleno de risas habría sido enviado a alguna parte… y que sin ninguna duda su vida habría vuelto a un lugar espléndido. Sentiría dolor ahora, pero al menos algún día encontraría la paz. Que habría tenido una buena vida…</p>
+<p>—…</p>
+<p>—Señor Cárcel, ¿alguna vez ha visto moverse una pintura?</p>
+<p>Los párpados que habían estado caídos por un momento se levantaron y, en un instante, ojos helados miraron a Cárcel.</p>
+<p>—A menos que se haya vuelto loco, no tiene que haberlo visto nunca. Así como el rostro del niño se parecía a Luca, la mujer de la calle con su cabello castaño escondido bajo una vieja capucha blanca se transformó en la señorita Inés, con su cabello negro ondeando elegantemente. Pensé que finalmente estaba loco. “Todavía no he logrado escapar de ese momento ni por un día” pensé…</p>
+<p>—…</p>
+<p>—Pero la señorita Inés estaba llorando. Cuidando al niño sin descanso. No importa cuántas veces pregunté por qué, no pude obtener una respuesta. “No importa cuánto deseaba verte, nunca apareciste ni siquiera en mis sueños, entonces, ¿por qué haces esto ahora? ¿Por qué estás llorando?”</p>
+<p>—…</p>
+<p>—Entonces vi la mano de la señorita Inés agarrando el cuello de Luca.</p>
+<p>—Emiliano.</p>
+<p>—Debe haber tenido sólo un par de meses. Si hubiera vivido un poco más, tres meses... Un bebé al que había cuidado desde su nacimiento, un niño a quién había amado y besado innumerables veces, diciendo que era fruto de mi terrible dolor. Cuando sostenía a mi hijo en sus brazos, sentía como si mi propio mundo estuviera floreciendo. Dijo que nunca había visto algo tan hermoso en su vida.</p>
+<p>—Para.</p>
+<p>—A el niño que tanto amaba, lo estranguló hasta la muerte con sus propias manos.</p>
+<p>—…</p>
+<p>—Porque planeaba morir con él.</p>
+<p>Se le cortó la respiración.</p>
+<p>—No creo que el niño se pareciera mucho a mí.</p>
+<p>Al contrario de lo que había dicho Inés, él era un niño muy parecido a ella. Esa cosita que le sonreía y lo miraba con unos ojos olivinos que se parecían a los de ella.</p>
+<p>No podía creer que un niño tan pequeño algún día creciera y pudiera caminar y correr.</p>
+<p>—Lo mirabas y te sonreía... Bueno, a él le gustaba la gente agradable y bonita. Era un poco fácil.</p>
+<p>El primer hijo que tuvo con un hombre. Fruto de una vida joven y empobrecida que había elegido al abandonar el puesto de Princesa Heredera... En medio de una vida tonta que no había entendido en absoluto en ese momento.</p>
+<p>—Llevaba el nombre de Luciano. Porque Luca y Luciano tienen el mismo apodo.</p>
+<p>Fue sólo cuando vi esa sonrisa que realmente quise que ese hombre viviera. Siguiera riendo así. El hombre que te hace reír, el niño…</p>
+<p>—Miró fijamente al niño muerto durante mucho tiempo y yo la miré durante mucho más tiempo. Me sentí atrapado en una pesadilla de la que nunca podría despertar. Yo estaba muerto, sin alma, deambulando por la habitación desconocida como un fantasma que sólo podía observarlos. “¿Por qué hiciste esto con tus propias manos, a tu hijo? ¿Cómo pudiste…?”</p>
+<p>—…</p>
+<p>—Me desperté de ese maldito sueño cuando ella se mató a puñaladas.</p>
+<p><span style="font-style:italic">Él está muerto, ella está muerta, y tú no vives con el recuerdo de su muerte.</span></p>
+<p>Las lágrimas brotaron de los ojos vacíos de Emiliano.</p>
+<p>—Era como si yo hubiera muerto y el mundo hubiera desaparecido, todas las escenas desaparecieron y ante mis ojos quedó inconclusa la imagen de una mujer de la calle con una capucha blanca matando a un niño. Miré el pincel tocando el cuadro como si nunca me hubiera quedado dormido. Sin ningún recuerdo de dibujar ni nada... Era como si Dios estuviera en mis manos, o tal vez el diablo había venido y se había ido.</p>
+<p>—…</p>
+<p>—Tan pronto como amaneció, salí corriendo a la calle a buscarla. La mujer que se sentaba en la calle todo el día, todos los días. La mujer que esperaba a alguien mientras calmaba a un niño que lloraba de hambre… La mujer que recitaba las bendiciones de Dios con labios atónitos cuando alguien arrojaba una moneda frente a ella... La mujer había matado al niño enfermo en las primeras horas de la mañana y se había suicidado.</p>
+<p>—…</p>
+<p>—Esos ojos suyos, los ojos que miraban al niño que estaba a punto de matar.</p>
+<p>—Esa es la misericordia de Dios. Fue a través de esos ojos que conociste el destino de Inés y de tu hijo que nunca hubieras podido saber…</p>
+<p>—Fue misericordia.</p>
+<p>Emiliano rió entre lágrimas.</p>
+<p>—Si no fuera por esa mañana, nunca habría conocido el dolor de la señorita Inés, nunca habría sabido cómo la había destrozado,  nunca habría sabido que sólo yo había sido libre con mi mezquino juicio, nunca habría sabido que había vivido cómodamente solo, sin saber nada de su final…</p>
+<p>—…</p>
+<p>—Porque no hubiera podido imaginar que la señorita Inés volviera a vivir otra vez, tal vez una que no fue olvidada, una que no terminó como es debido. Mi muerte también. La muerte de nuestro hijo, recordando todo…</p>
+<p>Como si finalmente se diera cuenta de que estaba llorando, se secó las lágrimas bruscamente con la mano seca.</p>
+<p>—Este es otro final suyo que el señor Cárcel no recuerda. Eso es todo lo que puedo decirle, en mi ignorancia.</p>
+<p>El rostro apenas sonriente parecía temeroso de albergar la más mínima falta de respeto hacia Dios. Como si temiera que el resentimiento pudiera hacerle daño.</p>
+<p>—Ese collar olivino fue como la primera muestra de cariño que me dio la señorita Inés. Es un recuerdo que la señorita Inés heredó de su abuela, de la difunta Duquesa Velinda en su infancia y que originalmente tenía una cadena. Vendí la cadena hace mucho tiempo, pero conservé la medalla hasta el final, no podía venderla aunque vendiera todo lo demás y lo hice solo después de que nació nuestro hijo.</p>
+<p>—…</p>
+<p>—Aún recuerdo el día que me paré frente a aquel joyero en El Tabeo y lloré estúpidamente. Era algo que no merecía tener en primer lugar.</p>
+<p>—¿Cómo acabó de nuevo en tus manos?</p>
+<p>—El collar sigue estando en manos de la señorita Inés. El medallón de El Tabeo es una falsificación hecha por mí. Si fuera esa medalla, recordaría todo sobre su forma y la ubicación de los rayones dejados durante décadas… La señorita Inés no sabía nada de la casa de empeño El Tabeo, y pensé que nunca volvería a encontrar ese pueblo…</p>
+<p>—Finalmente fui yo quién lo encontró.</p>
+<p>Al final, se sintió como un vínculo irresistible. Un hombre que hablaba del pasado de una manera que no tenía sentido y una mujer que finalmente lo encontró. Amantes que no se olvidan aun en la segunda vida. Pero…</p>
+<p>—Si al final no lo encontraba, asumiría que todo había sido solo una ilusión. Que la terrible misericordia de aquel amanecer era una loca ilusión. Que la señorita Inés nunca había matado al niño ni se habría suicidado. No habría vuelto al pasado como lo hice yo, y no habría manera de que recordara su vida conmigo... Así que esperaba que nunca lo encontrara, y que, como no me recordaba, nunca me viera.</p>
+<p>La buscó, pero nunca quiso verla.</p>
+<p>—…Pero si todo esto era cierto, tenía que decírselo.</p>
+<p>—…</p>
+<p>—Que nada había sido su culpa.</p>
+<p>Bajo el rostro serio de Emiliano, Cárcel vio el rostro desnudo que odiaba al mundo, oprimido por el castigo.</p>
+<p>—Que fui yo quien mató a ese niño.</p>
+<p>La verdad era que nada en el mundo podría perdonarle, ni siquiera yo. La culpa que se alzaba como un monstruo.</p>
+<p>—Amaba a mi hijo, pero si iba a ser la causa de la muerte de la señorita Inés, prefería que muriera conmigo.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Más tarde, cuando tus heridas hayan cicatrizado, vete a Sevilla y llévate a Inés y al niño contigo. Pero ahora no. ¿Por qué vinieron hasta Calstera?</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Pero la señorita Inés…</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Escóndanse en Sevilla.</span></span></p>
+<p>—Maté al niño. Cuando traicioné la gracia que nos concedió, volvimos allí y fue capturada.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Puedo atreverme a pedir un favor más?</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Salvar sus vidas no fue suficiente?</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Lo siento... Pero aparte de usted, no tengo a nadie más a quién pedírselo.</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Dime.</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Hay una joyería que se llama Doña Angelica en el casco antiguo de El Tabeo. Allí encontrará un medallón de olivino de gran tamaño, grabado con una doble cruz y el nombre de su antiguo dueño. V.O. de Velinda Olivares…</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—La difunta Duquesa Valeztena. Lo sé.</span></span></p>
+<p>—Cuando atraparon a la señorita Inés en sus garras…</p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Podría encontrar el medallón y dárselo a la señorita Inés en un futuro lejano? Originalmente pertenecía a la señorita Inés. Lo vendí hace mucho tiempo, y como era bastante pobre y humilde, tuve que vender la medalla a bajo precio porque no alcanzaba para el medicamento…</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—¿Cómo voy a dárselo a tu esposa? En ese momento ni siquiera sabré dónde viva.</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Tal vez rompamos pronto…</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—... ¿Romper después de todo este drama? Es absurdo.</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—La señorita Inés pronto regresará a donde estaba.</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Entonces tú…</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—Es probable que tome al niño y me vaya. A Feral o donde sea. Muy lejos…</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—...</span></span></p>
+<p><span class="texto-gris"><span style="font-style:italic">—A un lugar donde no pueda volver a lastimar a la señorita Inés.</span></span></p>
+<p>—Fue el resultado de mi decisión desde el principio.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Creo que algún día, cuando pueda olvidar, vendrán buenos tiempos para ella.</span></span></p>
+<p>—Así que es mi culpa.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Entrégele el collar y por favor dígale “Emiliano va a estar bien”.</span></span></p>
+<p>—Por favor, olvídate de esto ahora y relájate.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Si pudiera retroceder en el tiempo, me gustaría que la señorita Inés conociera y se enamorara de un hombre noble y fuerte desde el principio, como usted.</span></span></p>
+<p>—...Pero estoy feliz de que esté a su lado ahora.</p>
+<p><span class="texto-gris"><span style="font-style:italic">—Que viva con la persona correcta, en el lugar correcto, y sea como ella es…</span></span></p>
+<p>—¿Podría decírselo algún día? Tal vez, que la recuerdo, que sé de la muerte de Luca... Que ahora usted, su esposo, también lo sabe. Puede que sea muy doloroso para ella, pero si no es ahora, algún día… Cuando llegue el día en que crea en usted y le confíe su dolor.</p>
+<p>—…</p>
+<p>—¿Podría decirle por favor que su Luca fue extremadamente bueno, que se libró temprano de los dolores de la vida y que Emiliano no le guarda rencor en absoluto?</p>
+<p>Emiliano sacó una cadena de oro de su pecho y la empujó hacia él. Con una pequeña carta al joyero.</p>
+<p>—Mi situación sigue siendo mala y me llevó varios años conseguir siquiera una de estas piezas de oro.</p>
+<p>—…</p>
+<p>—Estoy feliz de poder finalmente devolver el collar que recibí por error de una persona preciosa cuando tenía dieciocho años.</p>
+<p>Cárcel sostuvo la cadena del collar en silencio.</p>
+<p>—No tengo idea de lo que la señorita Inés piense de usted, pero me atrevo a suponer que siempre tratará a la señorita Inés como la señorita Inés. Si lo ama lo suficiente como para morir, entonces viva a su lado.</p>
+<p>—…</p>
+<p>—Por favor, le ruego que no cometa el mismo error que yo.</p>
+<p>Emiliano inclinó la cabeza. Cárcel simplemente metió el collar y la carta en su bolso sin decir una palabra.</p>
+<p>Luego sacó un trozo de tela enrollado y se lo entregó a Emiliano. Era una pintura de Sevilla.</p>
+<p>Cárcel salió de la habitación, dejando atrás a Emiliano y la pintura.</p>
+
+        </main>
+
+        <!-- NAVEGACIÓN -->
+
+        <div class="navegacion">
+            <button onclick="irPrincipio()">↑ Principio</button>
+            <button onclick="irFinal()">↓ Final</button>
+        </div>
+
+        <!-- ==================================
+             DONACIONES
+        ================================== -->
+
+        <section class="donacion">
+
+            <p>
+                ¿Estás disfrutando de
+                <em>El anillo roto: pase lo que pase este matrimonio se irá a pique</em>?
+                💍💔
+            </p>
+
+            <p>
+                ¡Si es así, puedo traerte muchas historias más parecidas! 📚‼️
+            </p>
+
+            <p>
+                Invitándome un cafecito, puedes apoyar este y otros proyectos. ☕✨
+            </p>
+
+            <p>
+                Gracias por ya formar parte de esta historia. ❤️
+            </p>
+
+            <a class="kofi"
+               href="https://ko-fi.com/n0ctilume"
+               target="_blank"
+               rel="noopener noreferrer">
+                ☕ Invítame un café
+            </a>
+
+        </section>
+
+        <!-- ==================================
+             COMENTARIOS DISQUS
+        ================================== -->
+
+        <section class="comentarios">
+            <h3>Comentarios</h3>
+            <div id="disqus_thread"></div>
+        </section>
+
+    </div>
+</div>
+
+<!-- ==================================
+     BOTÓN FLOTANTE
+================================== -->
+
+<button
+    class="boton-flotante"
+    id="boton-menu"
+    onclick="alternarMenu()"
+    aria-label="Abrir controles de lectura"
+    aria-expanded="false">
+    ☰
+</button>
+
+<!-- ==================================
+     PANEL DE CONTROLES
+================================== -->
+
+<div class="panel-flotante oculto" id="panel-controles">
+
+    <div class="panel-titulo">
+        Controles de lectura
+    </div>
+
+    <div class="grupo-control">
+        <span class="etiqueta-control">Apariencia</span>
+        <select id="tema" onchange="cambiarTema(this.value)">
+            <option value="claro">Modo claro</option>
+            <option value="sepia">Modo sepia</option>
+            <option value="oscuro">Modo oscuro</option>
+        </select>
+    </div>
+
+    <div class="grupo-control">
+        <span class="etiqueta-control">Tipografía</span>
+        <select id="fuente" onchange="cambiarFuente(this.value)">
+            <option value="Lora">Lora</option>
+            <option value="Garamond">Garamond</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Arial">Arial</option>
+        </select>
+    </div>
+
+    <div class="grupo-control">
+        <span class="etiqueta-control">Tamaño de letra</span>
+        <div class="fila-control">
+            <button class="boton-ancho" onclick="cambiarTamano(-1)">A−</button>
+            <button class="boton-ancho" onclick="cambiarTamano(1)">A+</button>
+        </div>
+    </div>
+
+    <div class="grupo-control">
+        <span class="etiqueta-control">Interlineado</span>
+        <select id="interlineado" onchange="cambiarInterlineado(this.value)">
+            <option value="1.5">Compacto</option>
+            <option value="1.7">Reducido</option>
+            <option value="1.9" selected>Normal</option>
+            <option value="2.1">Amplio</option>
+            <option value="2.3">Muy amplio</option>
+        </select>
+    </div>
+
+    <div class="grupo-control">
+        <span class="etiqueta-control">Navegación</span>
+        <div class="fila-control">
+            <button class="boton-ancho" onclick="irPrincipio()">↑ Principio</button>
+            <button class="boton-ancho" onclick="irFinal()">↓ Final</button>
+        </div>
+    </div>
+
+    <div class="grupo-control">
+        <button onclick="alternarConcentracion()" style="width:100%;">
+            ◉ Modo concentración
+        </button>
+    </div>
+
+</div>
+
+<script>
+/* =====================================
+   ACCESO
+===================================== */
+
+const CLAVE_ACCESO = "nd18oB17ID";
+
+const parametros = new URLSearchParams(window.location.search);
+const claveRecibida = parametros.get("access");
+
+const pantallaAcceso = document.getElementById("pantalla-acceso");
+const lector = document.getElementById("lector");
+
+const accesoCorrecto = claveRecibida === CLAVE_ACCESO;
+
+if (accesoCorrecto) {
+    pantallaAcceso.style.display = "none";
+    lector.style.display = "block";
+} else {
+    pantallaAcceso.style.display = "flex";
+    document.getElementById("mensaje-acceso").textContent =
+        "Acceso denegado. La clave no es válida.";
+
+    document.getElementById("boton-menu").style.display = "none";
+}
+
+/* =====================================
+   IDENTIFICADOR DE LA LECTURA
+===================================== */
+
+/* CAMBIA ESTE IDENTIFICADOR EN CADA CAPÍTULO */
+
+const ID_LECTURA = "tomo-12";
+
+const CLAVE_SCROLL = "posicion_" + ID_LECTURA;
+
+/* =====================================
+   PREFERENCIAS DE LECTURA
+===================================== */
+
+let tamano = 18;
+
+function cambiarTema(tema) {
+    document.body.classList.remove("sepia", "oscuro");
+
+    if (tema !== "claro") {
+        document.body.classList.add(tema);
+    }
+
+    localStorage.setItem("tema_lectura", tema);
+}
+
+function cambiarFuente(fuente) {
+    document.getElementById("contenido").style.fontFamily =
+        '"' + fuente + '", Georgia, serif';
+
+    localStorage.setItem("fuente_lectura", fuente);
+}
+
+function cambiarTamano(valor) {
+    tamano += valor;
+
+    if (tamano < 14) tamano = 14;
+    if (tamano > 28) tamano = 28;
+
+    document.getElementById("contenido").style.fontSize =
+        tamano + "px";
+
+    localStorage.setItem("tamano_lectura", tamano);
+}
+
+function cambiarInterlineado(valor) {
+    document.documentElement.style.setProperty(
+        "--interlineado",
+        valor
+    );
+
+    localStorage.setItem("interlineado_lectura", valor);
+}
+
+/* =====================================
+   RESTAURAR PREFERENCIAS
+===================================== */
+
+const temaGuardado =
+    localStorage.getItem("tema_lectura") || "claro";
+
+const fuenteGuardada =
+    localStorage.getItem("fuente_lectura") || "Lora";
+
+const tamanoGuardado =
+    Number(localStorage.getItem("tamano_lectura")) || 18;
+
+const interlineadoGuardado =
+    localStorage.getItem("interlineado_lectura") || "1.9";
+
+tamano = tamanoGuardado;
+
+document.getElementById("tema").value = temaGuardado;
+document.getElementById("fuente").value = fuenteGuardada;
+document.getElementById("interlineado").value = interlineadoGuardado;
+
+cambiarTema(temaGuardado);
+cambiarFuente(fuenteGuardada);
+cambiarInterlineado(interlineadoGuardado);
+
+document.getElementById("contenido").style.fontSize =
+    tamano + "px";
+
+/* =====================================
+   MENÚ FLOTANTE
+===================================== */
+
+function alternarMenu() {
+    const panel = document.getElementById("panel-controles");
+    const boton = document.getElementById("boton-menu");
+
+    panel.classList.toggle("oculto");
+
+    const abierto = !panel.classList.contains("oculto");
+
+    boton.textContent = abierto ? "×" : "☰";
+    boton.setAttribute("aria-expanded", abierto);
+}
+
+/* =====================================
+   BARRA DE PROGRESO
+===================================== */
+
+function actualizarProgreso() {
+    const altoDocumento =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+    const progreso = altoDocumento > 0
+        ? (window.scrollY / altoDocumento) * 100
+        : 0;
+
+    document.getElementById("barra-progreso").style.width =
+        progreso + "%";
+}
+
+window.addEventListener("scroll", actualizarProgreso);
+window.addEventListener("resize", actualizarProgreso);
+
+/* =====================================
+   GUARDADO AUTOMÁTICO
+===================================== */
+
+let restaurando = true;
+
+window.addEventListener("load", function() {
+    if (!accesoCorrecto) return;
+
+    const posicionGuardada = localStorage.getItem(CLAVE_SCROLL);
+
+    if (posicionGuardada !== null) {
+        window.scrollTo(0, Number(posicionGuardada));
+    }
+
+    actualizarProgreso();
+
+    setTimeout(function() {
+        restaurando = false;
+    }, 1200);
+});
+
+window.addEventListener("scroll", function() {
+    if (!accesoCorrecto || restaurando) return;
+
+    localStorage.setItem(CLAVE_SCROLL, window.scrollY);
+});
+
+/* =====================================
+   NAVEGACIÓN
+===================================== */
+
+function irPrincipio() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function irFinal() {
+    window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: "smooth"
+    });
+}
+
+/* =====================================
+   MODO CONCENTRACIÓN
+===================================== */
+
+function alternarConcentracion() {
+    document.body.classList.toggle("concentracion");
+
+    const activo =
+        document.body.classList.contains("concentracion");
+
+    const boton = document.querySelector(
+        '#panel-controles button[onclick="alternarConcentracion()"]'
+    );
+
+    if (boton) {
+        boton.textContent = activo
+            ? "✕ Salir del modo concentración"
+            : "◉ Modo concentración";
+    }
+}
+
+/* =====================================
+   DISQUS
+===================================== */
+
+if (accesoCorrecto) {
+
+    var disqus_config = function () {
+        this.page.url = "https://n0ctilume.github.io/el-anillo-roto/tomo12.html?access=nd18oB17ID";
+        this.page.identifier = "tomo-12";
+    };
+
+    (function() {
+        var d = document;
+        var s = d.createElement("script");
+
+        s.src = "https://noctilume.disqus.com/embed.js";
+        s.setAttribute("data-timestamp", +new Date());
+
+        (d.head || d.body).appendChild(s);
+    })();
+
+}
+
+/* =====================================
+   BLOQUEO DE COPIA Y ACCIONES
+===================================== */
+
+// Bloquear clic derecho y menú contextual.
+document.addEventListener("contextmenu", function(e) {
+    if (e.target.closest && e.target.closest("#contenido")) {
+        e.preventDefault();
+        return false;
+    }
+}, true);
+
+// Bloquear selección de texto.
+document.addEventListener("selectstart", function(e) {
+    if (e.target.closest && e.target.closest("#contenido")) {
+        e.preventDefault();
+        return false;
+    }
+}, true);
+
+// Bloquear copiar texto de la novela.
+document.addEventListener("copy", function(e) {
+    const seleccion = window.getSelection();
+    const nodo = seleccion && seleccion.anchorNode;
+    const elemento = nodo && (
+        nodo.nodeType === 1 ? nodo : nodo.parentElement
+    );
+
+    if (elemento && elemento.closest &&
+        elemento.closest("#contenido")) {
+        e.preventDefault();
+        return false;
+    }
+}, true);
+
+// Bloquear cortar texto.
+document.addEventListener("cut", function(e) {
+    if (e.target.closest && e.target.closest("#contenido")) {
+        e.preventDefault();
+        return false;
+    }
+}, true);
+
+// Bloquear arrastrar texto e imágenes.
+document.addEventListener("dragstart", function(e) {
+    if (e.target.closest && e.target.closest("#contenido")) {
+        e.preventDefault();
+        return false;
+    }
+}, true);
+
+// Bloquear atajos habituales.
+document.addEventListener("keydown", function(e) {
+
+    const tecla = e.key.toLowerCase();
+    const modificador = e.ctrlKey || e.metaKey;
+
+    // Copiar, cortar, seleccionar todo, imprimir, guardar y ver código fuente.
+    if (modificador &&
+        ["c", "x", "a", "p", "s", "u"].includes(tecla)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return false;
+    }
+
+    // Herramientas de desarrollador y menú contextual.
+    if (
+        e.key === "F12" ||
+        (modificador && e.shiftKey &&
+        ["i", "j", "c"].includes(tecla)) ||
+        e.key === "ContextMenu" ||
+        (e.shiftKey && e.key === "F10")
+    ) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return false;
+    }
+
+}, true);
+
+// Ocultar el contenido cuando se inicia la impresión.
+window.addEventListener("beforeprint", function() {
+    document.body.style.visibility = "hidden";
+});
+
+window.addEventListener("afterprint", function() {
+    document.body.style.visibility = "";
+});
+
+</script>
+
+</body>
+</html>
